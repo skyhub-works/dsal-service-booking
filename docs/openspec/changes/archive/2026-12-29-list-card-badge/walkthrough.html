@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>变更说明 · 首頁服務列表卡片新增狀態徽章（報名中／即將滿額／已滿）與「剩餘 N 個名額」文本，用戶在列表頁即可判斷活動是否還能報名（Issue#3）。僅展示層派生，不改業務規則。</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #fafbfc;
+  --ink: #202a35;
+  --muted: #566575;
+  --line: #dbe2e8;
+  --accent: #245b85;
+  --highlight: #edf3f7;
+  --hover: #e9eef3;
+  --code-bg: #edf0f4;
+  --code-ink: #263443;
+  --success: #236d4f;
+  --failure: #a83131;
+  --text: 15px;
+  --small: 13px;
+  --label: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181d23;
+    --ink: #e4eaf0;
+    --muted: #a4b1be;
+    --line: #35404b;
+    --accent: #94c6ec;
+    --highlight: #222e39;
+    --hover: #27323d;
+    --code-bg: #10161d;
+    --code-ink: #e0e8f0;
+    --success: #8ed8b5;
+    --failure: #ffb0a8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--text)/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: auto; padding: 32px 32px 48px; }
+.eyebrow { color: var(--accent); font-size: var(--label); font-weight: 500; letter-spacing: .08em; }
+h1 { margin: 8px 0 12px; max-width: 32em; font-size: 28px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+h3 { margin: 0 0 4px; color: var(--muted); font-size: var(--label); font-weight: 500; }
+p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+strong { font-weight: 500; }
+.meta { margin-bottom: 24px; color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; }
+.meta p + p { margin-top: 2px; }
+article { padding: 20px 0 12px; border-top: 1px solid var(--line); }
+article header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.number { color: var(--muted); font: var(--label)/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.comparison section { min-width: 0; padding: 12px; }
+.after { background: var(--highlight); border-radius: 4px; }
+.after h3 { color: var(--accent); }
+.reason { margin-top: 12px; font-size: var(--small); color: var(--muted); }
+.reason strong { margin-right: 8px; color: var(--ink); }
+summary { min-height: 44px; padding: 10px 4px; cursor: pointer; font-size: var(--small); font-weight: 500; border-radius: 4px; }
+summary:hover { background: var(--hover); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count, .tag { color: var(--muted); font-size: var(--label); font-weight: 400; }
+.count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.file { min-width: 0; padding: 0 0 16px; scroll-margin-top: 20px; }
+.file:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.file-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.file-heading code { min-width: 0; font-size: var(--small); overflow-wrap: anywhere; }
+.tag { white-space: nowrap; }
+pre { margin: 8px 0 0; padding: 12px 16px; overflow: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 4px; font: var(--small)/1.65 ui-monospace, Consolas, monospace; tab-size: 2; }
+footer { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+footer h2 { margin-bottom: 8px; }
+.check { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.status { padding-top: 2px; font-size: var(--label); font-weight: 500; }
+.passed { color: var(--success); }
+.failed { color: var(--failure); }
+.not-run, .unknown { color: var(--muted); }
+.check p { margin-top: 2px; color: var(--muted); font-size: var(--small); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { padding-block: 12px; }
+.diagram { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+.diagram figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.diagram-svg { display: block; max-width: 100%; height: auto; margin: auto; overflow: visible; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.diagram-svg text { fill: var(--ink); }
+.diagram-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram-svg marker path { fill: var(--muted); }
+.diagram-edge-label { fill: var(--page); }
+.diagram-svg .diagram-edge-text { fill: var(--muted); font-size: 12px; }
+.diagram-node rect { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+.diagram-node.modified rect { fill: var(--highlight); stroke: var(--accent); }
+.diagram-node.added rect { stroke: var(--success); }
+.diagram-node.deleted rect { stroke: var(--failure); stroke-dasharray: 4 3; }
+.diagram-svg .diagram-kind { fill: var(--muted); font-size: 11px; }
+.diagram-node[href] { cursor: pointer; }
+.diagram-node[href]:hover rect, .diagram-node[href]:focus-visible rect { stroke: var(--accent); stroke-width: 2.5; }
+.diagram-node[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.diagram-hint { margin-top: 12px; color: var(--muted); font-size: var(--small); text-align: center; }
+.diagram-comparison { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.diagram-comparison > section { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.diagram-comparison > section > h3 { margin-bottom: 12px; }
+.diagram-compact { display: none; }
+@media (max-width: 999px) {
+  .diagram-wide { display: none; }
+  .diagram-compact { display: block; }
+}
+@media (max-width: 640px) {
+  main { padding: 24px 16px 32px; }
+  h1 { font-size: 24px; }
+  .meta { margin-bottom: 20px; }
+  article { padding-top: 16px; }
+  article header { gap: 8px; }
+  .comparison { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .check { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; }
+  pre { padding: 12px; }
+  .diagram-comparison { grid-template-columns: minmax(0,1fr); }
+  .diagram-comparison > section { padding: 12px 0; border: 0; }
+}
+</style></head><body><main><div class="eyebrow">COMET / 变更说明</div><h1>首頁服務列表卡片新增狀態徽章（報名中／即將滿額／已滿）與「剩餘 N 個名額」文本，用戶在列表頁即可判斷活動是否還能報名（Issue#3）。僅展示層派生，不改業務規則。</h1><div class="meta"><p>比较范围 · git diff 9440cae..67ee3cb（base=origin/main PR#5 merge commit）：恰 3 個交付文件 +62/−2；工作區另有 Comet 項目配置未提交，不屬本次成果。</p><p>生成时间 · 2026-12-29T09:08:29.529Z</p></div><figure class="diagram"><figcaption>名額數據到徽章的展示路徑</figcaption><div class="diagram-wide"><svg class="diagram-svg" width="762" height="154" viewBox="0 0 762 154" role="group" aria-labelledby="walkthrough-diagram-0-wide-title walkthrough-diagram-0-wide-description"><title id="walkthrough-diagram-0-wide-title">名額數據到徽章的展示路徑</title><desc id="walkthrough-diagram-0-wide-description">SELECT 尾部追加 capacity,registered → Jinja 派生 remaining = max(capacity−registered, 0) (r[8], r[9]); Jinja 派生 remaining = max(capacity−registered, 0) → 三態判斷：≤0 已滿／≤10% 即將滿額／其餘 報名中; 三態判斷：≤0 已滿／≤10% 即將滿額／其餘 報名中 → 卡片徽章＋剩餘 N 個名額</desc><defs><marker id="walkthrough-diagram-0-wide-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 132 77 C 175 77, 175 77, 215 77" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><rect class="diagram-edge-label" x="136" y="66" width="78" height="22"/><text class="diagram-edge-text" x="175" y="81" text-anchor="middle"><tspan x="175" dy="0">r[8], r[9]</tspan></text><path class="diagram-edge" d="M 338 77 C 381 77, 381 77, 421 77" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><path class="diagram-edge" d="M 544 77 C 587 77, 587 77, 627 77" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="SELECT 尾部追加 capacity,registered · models.py:100"><rect x="12" y="12" width="120" height="130" rx="5"/><text class="diagram-kind" x="72" y="29" text-anchor="middle"><tspan x="72" dy="0">修改</tspan></text><text class="" x="72" y="47" text-anchor="middle"><tspan x="72" dy="0">SELECT</tspan><tspan x="72" dy="18">尾部追加</tspan><tspan x="72" dy="18">capacity,regi</tspan><tspan x="72" dy="18">stered</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-1-0" aria-label="Jinja 派生 remaining = max(capacity−registered, 0) · templates/index.html:74"><rect x="218" y="12" width="120" height="130" rx="5"/><text class="diagram-kind" x="278" y="29" text-anchor="middle"><tspan x="278" dy="0">修改</tspan></text><text class="" x="278" y="47" text-anchor="middle"><tspan x="278" dy="0">Jinja 派生</tspan><tspan x="278" dy="18">remaining =</tspan><tspan x="278" dy="18">max(capacity</tspan><tspan x="278" dy="18">−registered,</tspan><tspan x="278" dy="18"> 0)</tspan></text></a><g class="diagram-node "><rect x="424" y="12" width="120" height="130" rx="5"/><text class="" x="484" y="54" text-anchor="middle"><tspan x="484" dy="0">三態判斷：≤0</tspan><tspan x="484" dy="18">已滿／≤10%</tspan><tspan x="484" dy="18">即將滿額／其餘</tspan><tspan x="484" dy="18"> 報名中</tspan></text></g><g class="diagram-node "><rect x="630" y="12" width="120" height="130" rx="5"/><text class="" x="690" y="72" text-anchor="middle"><tspan x="690" dy="0">卡片徽章＋剩餘</tspan><tspan x="690" dy="18"> N 個名額</tspan></text></g></svg></div><div class="diagram-compact"><svg class="diagram-svg" width="272" height="652" viewBox="0 0 272 652" role="group" aria-labelledby="walkthrough-diagram-0-compact-title walkthrough-diagram-0-compact-description"><title id="walkthrough-diagram-0-compact-title">名額數據到徽章的展示路徑</title><desc id="walkthrough-diagram-0-compact-description">SELECT 尾部追加 capacity,registered → Jinja 派生 remaining = max(capacity−registered, 0) (r[8], r[9]); Jinja 派生 remaining = max(capacity−registered, 0) → 三態判斷：≤0 已滿／≤10% 即將滿額／其餘 報名中; 三態判斷：≤0 已滿／≤10% 即將滿額／其餘 報名中 → 卡片徽章＋剩餘 N 個名額</desc><defs><marker id="walkthrough-diagram-0-compact-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 136 142 C 136 160, 136 160, 136 175" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><rect class="diagram-edge-label" x="97" y="149" width="78" height="22"/><text class="diagram-edge-text" x="136" y="164" text-anchor="middle"><tspan x="136" dy="0">r[8], r[9]</tspan></text><path class="diagram-edge" d="M 136 308 C 136 326, 136 326, 136 341" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 474 C 136 492, 136 492, 136 507" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="SELECT 尾部追加 capacity,registered · models.py:100"><rect x="80" y="12" width="112" height="130" rx="5"/><text class="diagram-kind" x="136" y="29" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="47" text-anchor="middle"><tspan x="136" dy="0">SELECT</tspan><tspan x="136" dy="18">尾部追加</tspan><tspan x="136" dy="18">capacity,reg</tspan><tspan x="136" dy="18">istered</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-1-0" aria-label="Jinja 派生 remaining = max(capacity−registered, 0) · templates/index.html:74"><rect x="80" y="178" width="112" height="130" rx="5"/><text class="diagram-kind" x="136" y="195" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="213" text-anchor="middle"><tspan x="136" dy="0">Jinja 派生</tspan><tspan x="136" dy="18">remaining =</tspan><tspan x="136" dy="18">max(capacity</tspan><tspan x="136" dy="18">−registered</tspan><tspan x="136" dy="18">, 0)</tspan></text></a><g class="diagram-node "><rect x="80" y="344" width="112" height="130" rx="5"/><text class="" x="136" y="386" text-anchor="middle"><tspan x="136" dy="0">三態判斷：≤0</tspan><tspan x="136" dy="18"> 已滿／≤10%</tspan><tspan x="136" dy="18">即將滿額／其</tspan><tspan x="136" dy="18">餘 報名中</tspan></text></g><g class="diagram-node "><rect x="80" y="510" width="112" height="130" rx="5"/><text class="" x="136" y="570" text-anchor="middle"><tspan x="136" dy="0">卡片徽章＋剩</tspan><tspan x="136" dy="18">餘 N 個名額</tspan></text></g></svg></div><p class="diagram-hint">点击带链接的节点查看相关代码。</p></figure><article><header><span class="number">01</span><h2>列表查詢補充名額欄位</h2></header><div class="comparison"><section><h3>原来</h3><p>query_activities 只回傳 8 欄（id..image），列表頁拿不到 capacity/registered</p></section><section class="after"><h3>现在</h3><p>SELECT 尾部追加 capacity,registered（r[8]/r[9]），既有索引不變，詳情頁關聯卡片零回歸</p></section></div><p class="reason"><strong>原因</strong> 徽章與剩餘名額需要這兩個欄位；尾部追加是最小改動，不破壞任何既有消費方</p><details><summary>查看文件和关键代码 <span class="count">1</span></summary><div class="file" id="walkthrough-file-0-0"><div class="file-heading"><span class="tag">修改</span><code>models.py:100</code></div><pre><code>-    sql = (&quot;SELECT id,school,title,date,category,location,desc,image FROM activities &quot;
++    sql = (&quot;SELECT id,school,title,date,category,location,desc,image,capacity,registered FROM activities &quot;</code></pre></div></details></article><article><header><span class="number">02</span><h2>卡片狀態徽章與剩餘名額</h2></header><div class="comparison"><section><h3>原来</h3><p>卡片只有標題、機構、日期地點，需點進詳情頁才能看到報名進度</p></section><section class="after"><h3>现在</h3><p>日期行下方新增徽章＋剩餘文本：剩餘≤0→已滿（紅）；剩餘≤capacity×10%→即將滿額（琥珀）；其餘→報名中（綠）。剩餘=max(capacity−registered, 0)，不出現負數</p></section></div><p class="reason"><strong>原因</strong> 10% 閾值為展示層派生規則（寫入 delta spec），不新增狀態欄位、不改 status 白名單；Jinja 內聯派生避免改動 app.py</p><details><summary>查看文件和关键代码 <span class="count">1</span></summary><div class="file" id="walkthrough-file-1-0"><div class="file-heading"><span class="tag">修改</span><code>templates/index.html:74</code></div><pre><code>{% set remaining = [r[8] - r[9], 0] | max %}
+&lt;div class=&quot;flex items-center gap-2 mb-4&quot;&gt;
+  {% if remaining &lt;= 0 %}
+  &lt;span class=&quot;... bg-rose-100 text-rose-700&quot;&gt;已滿&lt;/span&gt;
+  {% elif remaining &lt;= r[8] * 0.1 %}
+  &lt;span class=&quot;... bg-amber-100 text-amber-700&quot;&gt;即將滿額&lt;/span&gt;
+  {% else %}
+  &lt;span class=&quot;... bg-emerald-100 text-emerald-700&quot;&gt;報名中&lt;/span&gt;
+  {% endif %}
+  &lt;span class=&quot;text-xs text-slate-500&quot;&gt;剩餘 {{ remaining }} 個名額&lt;/span&gt;
+&lt;/div&gt;</code></pre></div></details></article><article><header><span class="number">03</span><h2>展示斷言測試（TDD）</h2></header><div class="comparison"><section><h3>原来</h3><p>列表卡片展示無測試覆蓋</p></section><section class="after"><h3>现在</h3><p>新增 5 例：三態徽章（已滿態用 SQL 構造 registered=250&gt;200 驗證剩餘 0 不負）＋搜索篩選後徽章保留＋詳情頁關聯卡片零回歸；先 RED（4 failed）後 GREEN（5 passed）</p></section></div><p class="reason"><strong>原因</strong> 驗收要求 pytest 綠＋新增展示斷言；種子數據無已滿樣本，測試內構造覆蓋第三態</p><details><summary>查看文件和关键代码 <span class="count">1</span></summary><div class="file" id="walkthrough-file-2-0"><div class="file-heading"><span class="tag">新增</span><code>tests/test_list_cards.py</code></div><pre><code>def test_full_badge_no_negative(client):
+    _set_registered(1, 250)
+    text = client.get(&quot;/&quot;).get_data(as_text=True)
+    assert &quot;已滿&quot; in text
+    assert &quot;剩餘 0 個名額&quot; in text
+    assert &quot;剩餘 -&quot; not in text</code></pre></div></details></article><footer><h2>实际验证</h2><div class="check"><span class="status passed">通过</span><div><strong>Builder 自檢（TDD）</strong><p>新測試先跑：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後 5 passed in 1.89s</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>全量 pytest</strong><p>Build：53 passed in 21.51s；Verify 新鮮重跑：53 passed in 21.02s，exit 0（48 既有＋5 新增，零回歸）</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>Browser 復驗</strong><p>首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索「機器人」/篩選「職業培訓」後保留；詳情頁關聯卡片正常；0 JS error；截圖 badge_01..04b.png</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>Runtime 檢查（guard verify）</strong><p>4 passed＋1 not-run；報告 docs/superpowers/reports/2026-12-29-list-card-badge-verify.md，verifyResult=pass</p></div></div><div class="check"><span class="status not-run">未执行</span><div><strong>獨立集成審查</strong><p>tweak 預設 reviewMode=off：展示層 3 文件小改動，由 TDD＋全量回歸＋Browser 復驗覆蓋</p></div></div></footer></main><template id="walkthrough-data">eyJzdW1tYXJ5Ijoi6aaW6aCB5pyN5YuZ5YiX6KGo5Y2h54mH5paw5aKe54uA5oWL5b6956ug77yI5aCx5ZCN5Lit77yP5Y2z5bCH5ru/6aGN77yP5bey5ru/77yJ6IiH44CM5Ymp6aSYIE4g5YCL5ZCN6aGN44CN5paH5pys77yM55So5oi25Zyo5YiX6KGo6aCB5Y2z5Y+v5Yik5pa35rS75YuV5piv5ZCm6YKE6IO95aCx5ZCN77yISXNzdWUjM++8ieOAguWDheWxleekuuWxpOa0vueUn++8jOS4jeaUuealreWLmeimj+WJh+OAgiIsInNjb3BlIjoiZ2l0IGRpZmYgOTQ0MGNhZS4uNjdlZTNjYu+8iGJhc2U9b3JpZ2luL21haW4gUFIjNSBtZXJnZSBjb21taXTvvInvvJrmgbAgMyDlgIvkuqTku5jmlofku7YgKzYyL+KIkjLvvJvlt6XkvZzljYDlj6bmnIkgQ29tZXQg6aCF55uu6YWN572u5pyq5o+Q5Lqk77yM5LiN5bGs5pys5qyh5oiQ5p6c44CCIiwiY2hhbmdlcyI6W3sidGl0bGUiOiLliJfooajmn6XoqaLoo5zlhYXlkI3poY3mrITkvY0iLCJiZWZvcmUiOiJxdWVyeV9hY3Rpdml0aWVzIOWPquWbnuWCsyA4IOashO+8iGlkLi5pbWFnZe+8ie+8jOWIl+ihqOmggeaLv+S4jeWIsCBjYXBhY2l0eS9yZWdpc3RlcmVkIiwiYWZ0ZXIiOiJTRUxFQ1Qg5bC+6YOo6L+95YqgIGNhcGFjaXR5LHJlZ2lzdGVyZWTvvIhyWzhdL3JbOV3vvInvvIzml6LmnInntKLlvJXkuI3ororvvIzoqbPmg4XpoIHpl5zoga/ljaHniYfpm7blm57mrbgiLCJyZWFzb24iOiLlvr3nq6DoiIflianppJjlkI3poY3pnIDopoHpgJnlhanlgIvmrITkvY3vvJvlsL7pg6jov73liqDmmK/mnIDlsI/mlLnli5XvvIzkuI3noLTlo57ku7vkvZXml6LmnInmtojosrvmlrkiLCJmaWxlcyI6W3sicGF0aCI6Im1vZGVscy5weToxMDAiLCJraW5kIjoibW9kaWZpZWQiLCJjb2RlIjoiLSAgICBzcWwgPSAoXCJTRUxFQ1QgaWQsc2Nob29sLHRpdGxlLGRhdGUsY2F0ZWdvcnksbG9jYXRpb24sZGVzYyxpbWFnZSBGUk9NIGFjdGl2aXRpZXMgXCJcbisgICAgc3FsID0gKFwiU0VMRUNUIGlkLHNjaG9vbCx0aXRsZSxkYXRlLGNhdGVnb3J5LGxvY2F0aW9uLGRlc2MsaW1hZ2UsY2FwYWNpdHkscmVnaXN0ZXJlZCBGUk9NIGFjdGl2aXRpZXMgXCIifV19LHsidGl0bGUiOiLljaHniYfni4DmhYvlvr3nq6DoiIflianppJjlkI3poY0iLCJiZWZvcmUiOiLljaHniYflj6rmnInmqJnpoYzjgIHmqZ/mp4vjgIHml6XmnJ/lnLDpu57vvIzpnIDpu57pgLLoqbPmg4XpoIHmiY3og73nnIvliLDloLHlkI3pgLLluqYiLCJhZnRlciI6IuaXpeacn+ihjOS4i+aWueaWsOWinuW+veeroO+8i+WJqemkmOaWh+acrO+8muWJqemkmOKJpDDihpLlt7Lmu7/vvIjntIXvvInvvJvlianppJjiiaRjYXBhY2l0ecOXMTAl4oaS5Y2z5bCH5ru/6aGN77yI55Cl54+A77yJ77yb5YW26aSY4oaS5aCx5ZCN5Lit77yI57ag77yJ44CC5Ymp6aSYPW1heChjYXBhY2l0eeKIknJlZ2lzdGVyZWQsIDAp77yM5LiN5Ye654++6LKg5pW4IiwicmVhc29uIjoiMTAlIOmWvuWAvOeCuuWxleekuuWxpOa0vueUn+imj+WJh++8iOWvq+WFpSBkZWx0YSBzcGVj77yJ77yM5LiN5paw5aKe54uA5oWL5qyE5L2N44CB5LiN5pS5IHN0YXR1cyDnmb3lkI3llq7vvJtKaW5qYSDlhafoga/mtL7nlJ/pgb/lhY3mlLnli5UgYXBwLnB5IiwiZmlsZXMiOlt7InBhdGgiOiJ0ZW1wbGF0ZXMvaW5kZXguaHRtbDo3NCIsImtpbmQiOiJtb2RpZmllZCIsImNvZGUiOiJ7JSBzZXQgcmVtYWluaW5nID0gW3JbOF0gLSByWzldLCAwXSB8IG1heCAlfVxuPGRpdiBjbGFzcz1cImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIG1iLTRcIj5cbiAgeyUgaWYgcmVtYWluaW5nIDw9IDAgJX1cbiAgPHNwYW4gY2xhc3M9XCIuLi4gYmctcm9zZS0xMDAgdGV4dC1yb3NlLTcwMFwiPuW3sua7vzwvc3Bhbj5cbiAgeyUgZWxpZiByZW1haW5pbmcgPD0gcls4XSAqIDAuMSAlfVxuICA8c3BhbiBjbGFzcz1cIi4uLiBiZy1hbWJlci0xMDAgdGV4dC1hbWJlci03MDBcIj7ljbPlsIfmu7/poY08L3NwYW4+XG4gIHslIGVsc2UgJX1cbiAgPHNwYW4gY2xhc3M9XCIuLi4gYmctZW1lcmFsZC0xMDAgdGV4dC1lbWVyYWxkLTcwMFwiPuWgseWQjeS4rTwvc3Bhbj5cbiAgeyUgZW5kaWYgJX1cbiAgPHNwYW4gY2xhc3M9XCJ0ZXh0LXhzIHRleHQtc2xhdGUtNTAwXCI+5Ymp6aSYIHt7IHJlbWFpbmluZyB9fSDlgIvlkI3poY08L3NwYW4+XG48L2Rpdj4ifV19LHsidGl0bGUiOiLlsZXnpLrmlrfoqIDmuKzoqabvvIhURETvvIkiLCJiZWZvcmUiOiLliJfooajljaHniYflsZXnpLrnhKHmuKzoqabopobok4siLCJhZnRlciI6IuaWsOWiniA1IOS+i++8muS4ieaFi+W+veeroO+8iOW3sua7v+aFi+eUqCBTUUwg5qeL6YCgIHJlZ2lzdGVyZWQ9MjUwPjIwMCDpqZforYnlianppJggMCDkuI3osqDvvInvvIvmkJzntKLnr6npgbjlvozlvr3nq6Dkv53nlZnvvIvoqbPmg4XpoIHpl5zoga/ljaHniYfpm7blm57mrbjvvJvlhYggUkVE77yINCBmYWlsZWTvvInlvowgR1JFRU7vvIg1IHBhc3NlZO+8iSIsInJlYXNvbiI6Iumpl+aUtuimgeaxgiBweXRlc3Qg57ag77yL5paw5aKe5bGV56S65pa36KiA77yb56iu5a2Q5pW45pOa54Sh5bey5ru/5qij5pys77yM5ris6Kmm5YWn5qeL6YCg6KaG6JOL56ys5LiJ5oWLIiwiZmlsZXMiOlt7InBhdGgiOiJ0ZXN0cy90ZXN0X2xpc3RfY2FyZHMucHkiLCJraW5kIjoiYWRkZWQiLCJjb2RlIjoiZGVmIHRlc3RfZnVsbF9iYWRnZV9ub19uZWdhdGl2ZShjbGllbnQpOlxuICAgIF9zZXRfcmVnaXN0ZXJlZCgxLCAyNTApXG4gICAgdGV4dCA9IGNsaWVudC5nZXQoXCIvXCIpLmdldF9kYXRhKGFzX3RleHQ9VHJ1ZSlcbiAgICBhc3NlcnQgXCLlt7Lmu79cIiBpbiB0ZXh0XG4gICAgYXNzZXJ0IFwi5Ymp6aSYIDAg5YCL5ZCN6aGNXCIgaW4gdGV4dFxuICAgIGFzc2VydCBcIuWJqemkmCAtXCIgbm90IGluIHRleHQifV19XSwidmVyaWZpY2F0aW9uIjpbeyJsYWJlbCI6IkJ1aWxkZXIg6Ieq5qqi77yIVERE77yJIiwic3RhdHVzIjoicGFzc2VkIiwiZGV0YWlsIjoi5paw5ris6Kmm5YWI6LeR77yaNCBmYWlsZWTvvIjlvr3nq6DnvLrlpLHvvIzpoJDmnJ/lpLHmlZfvvInvvIsxIHBhc3NlZO+8iOmbtuWbnuatuOWfuue3mu+8ie+8m+WvpuePvuW+jCA1IHBhc3NlZCBpbiAxLjg5cyJ9LHsibGFiZWwiOiLlhajph48gcHl0ZXN0Iiwic3RhdHVzIjoicGFzc2VkIiwiZGV0YWlsIjoiQnVpbGTvvJo1MyBwYXNzZWQgaW4gMjEuNTFz77ybVmVyaWZ5IOaWsOmurumHjei3ke+8mjUzIHBhc3NlZCBpbiAyMS4wMnPvvIxleGl0IDDvvIg0OCDml6LmnInvvIs1IOaWsOWinu+8jOmbtuWbnuatuO+8iSJ9LHsibGFiZWwiOiJCcm93c2VyIOW+qemplyIsInN0YXR1cyI6InBhc3NlZCIsImRldGFpbCI6IummlumggSA5IOWNoeeJh+W+veeroO+8i+WJqemkmOWQjemhjeWFqOimhuiTi++8m+aQnOe0ouOAjOapn+WZqOS6uuOAjS/nr6npgbjjgIzogbfmpa3ln7noqJPjgI3lvozkv53nlZnvvJvoqbPmg4XpoIHpl5zoga/ljaHniYfmraPluLjvvJswIEpTIGVycm9y77yb5oiq5ZyWIGJhZGdlXzAxLi4wNGIucG5nIn0seyJsYWJlbCI6IlJ1bnRpbWUg5qqi5p+l77yIZ3VhcmQgdmVyaWZ577yJIiwic3RhdHVzIjoicGFzc2VkIiwiZGV0YWlsIjoiNCBwYXNzZWTvvIsxIG5vdC1ydW7vvJvloLHlkYogZG9jcy9zdXBlcnBvd2Vycy9yZXBvcnRzLzIwMjYtMTItMjktbGlzdC1jYXJkLWJhZGdlLXZlcmlmeS5tZO+8jHZlcmlmeVJlc3VsdD1wYXNzIn0seyJsYWJlbCI6IueNqOeri+mbhuaIkOWvqeafpSIsInN0YXR1cyI6Im5vdC1ydW4iLCJkZXRhaWwiOiJ0d2VhayDpoJDoqK0gcmV2aWV3TW9kZT1vZmbvvJrlsZXnpLrlsaQgMyDmlofku7blsI/mlLnli5XvvIznlLEgVERE77yL5YWo6YeP5Zue5q2477yLQnJvd3NlciDlvqnpqZfopobok4sifV0sImRpYWdyYW1zIjpbeyJ0eXBlIjoiZmxvdyIsInRpdGxlIjoi5ZCN6aGN5pW45pOa5Yiw5b6956ug55qE5bGV56S66Lev5b6RIiwibm9kZXMiOlt7ImlkIjoicXVlcnkiLCJsYWJlbCI6IlNFTEVDVCDlsL7pg6jov73liqAgY2FwYWNpdHkscmVnaXN0ZXJlZCIsImZpbGUiOiJtb2RlbHMucHk6MTAwIiwia2luZCI6Im1vZGlmaWVkIn0seyJpZCI6ImRlcml2ZSIsImxhYmVsIjoiSmluamEg5rS+55SfIHJlbWFpbmluZyA9IG1heChjYXBhY2l0eeKIknJlZ2lzdGVyZWQsIDApIiwiZmlsZSI6InRlbXBsYXRlcy9pbmRleC5odG1sOjc0Iiwia2luZCI6Im1vZGlmaWVkIn0seyJpZCI6ImJhZGdlIiwibGFiZWwiOiLkuInmhYvliKTmlrfvvJriiaQwIOW3sua7v++8j+KJpDEwJSDljbPlsIfmu7/poY3vvI/lhbbppJgg5aCx5ZCN5LitIn0seyJpZCI6InJlbmRlciIsImxhYmVsIjoi5Y2h54mH5b6956ug77yL5Ymp6aSYIE4g5YCL5ZCN6aGNIn1dLCJlZGdlcyI6W3siZnJvbSI6InF1ZXJ5IiwidG8iOiJkZXJpdmUiLCJsYWJlbCI6InJbOF0sIHJbOV0ifSx7ImZyb20iOiJkZXJpdmUiLCJ0byI6ImJhZGdlIn0seyJmcm9tIjoiYmFkZ2UiLCJ0byI6InJlbmRlciJ9XX1dfQ==</template></body></html>
