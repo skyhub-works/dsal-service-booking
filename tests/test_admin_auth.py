@@ -47,3 +47,9 @@ def test_disabled_account_session_invalidated(client, login):
     row = models.get_admin_by_username("admin_job")
     models.update_admin(row[0], is_active=0)
     assert client.get("/admin/").status_code == 302
+
+
+def test_frontend_has_admin_entry(client):
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert 'href="/admin"' in resp.get_data(as_text=True)
