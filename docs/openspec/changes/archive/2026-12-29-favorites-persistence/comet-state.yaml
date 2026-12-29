@@ -1,0 +1,1569 @@
+# comet-execution: managed-run
+change_id: 60611678-16d2-47b8-917f-eb949c33f180
+workflow: hotfix
+language: zh-CN
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: a846d08d75a40b484c6dc3b0512a79863df7e724
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+branch_status: pending
+created_at: 2026-12-29
+verified_at: 2026-12-29
+archive_confirmation: confirmed
+archived: true
+bound_branch: fix/favorites-persistence
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 098919379ece6cfd8008d8d3491be8b95df2a424584cea40ec4798d5792df979
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: favorites-persistence
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: 46048c1d840f17ac13e633840e00356dfb8aac9f3bebde5f99381d453393ca72
+    input:
+      change: favorites-persistence
+      changeDir: docs/openspec/changes/favorites-persistence
+      workspaceBaseline:
+        ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: a846d08d75a40b484c6dc3b0512a79863df7e724
+      boundBranch: fix/favorites-persistence
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-29
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: zh-CN
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+      verifiedAt: 2026-12-29
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-7308916da36b632206fc902c462141c7589345e4a25f141ba10611f81e0b6761
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:1
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs: {}
+        inputHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+        outcome:
+          actionId: favorites-persistence:1
+          attempt: 1
+          claimToken: portable-7308916da36b632206fc902c462141c7589345e4a25f141ba10611f81e0b6761
+          inputHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+          outcomeId: 98d9efb7-deb4-4824-b1db-6abf7605d9c3
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/favorites-persistence
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: f1e3891e7bd6ed6e15682ffd78175e8465a21124a1fd3297c2409d6485497001
+            outcomeId: 98d9efb7-deb4-4824-b1db-6abf7605d9c3
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/favorites-persistence:3/1
+          token: portable-7920be8f5cf522de1e62abd3f136734741c327b12f4925af8b0a305b79cc906d
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:3
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+        inputHash: cde698cf460c2693d27978bf544f1dbafcb3ef81b74aea2b2fa12d1ec87c8371
+        outcome:
+          actionId: favorites-persistence:3
+          attempt: 1
+          claimToken: portable-7920be8f5cf522de1e62abd3f136734741c327b12f4925af8b0a305b79cc906d
+          inputHash: cde698cf460c2693d27978bf544f1dbafcb3ef81b74aea2b2fa12d1ec87c8371
+          outcomeId: 9cd60553-892c-4e01-86d8-d18ad2e91fcb
+          output:
+            checks:
+              - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                  tests/test_favorites.py -q，HEAD 4480deb）
+                note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                  .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed in
+                  0.85s（t21-green.log）
+                result: passed
+              - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                  d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                  .superpowers/sdd/favorites-hotfix/t21-suite.log
+                result: passed
+              - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                  dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                  evidence/fav_01_home_marked.png ..
+                  fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c9274869cf08061eb85a098e67c33e29d8b4858bd5d5d958df8acc7ae2b98182
+            outcomeId: 9cd60553-892c-4e01-86d8-d18ad2e91fcb
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-dd700d1d5b155eefdc5244bca59ca53a4de107de970879d2ab3470626b10cba8
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:4
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+        inputHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+        outcome:
+          actionId: favorites-persistence:4
+          attempt: 1
+          claimToken: portable-dd700d1d5b155eefdc5244bca59ca53a4de107de970879d2ab3470626b10cba8
+          inputHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+          outcomeId: 88046a0b-f931-4b28-bd48-f03215ea2ef2
+          output:
+            checks:
+              - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                  .superpowers/sdd/favorites-hotfix/verify-suite.log
+                result: passed
+              - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                  未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                result: passed
+              - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                  error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                result: passed
+              - name: spec 一致性與改動範圍核對（light）
+                note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                  try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                  交付文件，與批准範圍一致，零新依賴
+                result: passed
+              - name: 獨立集成審查
+                note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                  文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3073b124f2e6bb026b08d90d89a1433f0433b5a4f5ce4fdb99e6d878f077b91e
+            outcomeId: 88046a0b-f931-4b28-bd48-f03215ea2ef2
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-bdde723e51125491d75184621bc98c37e4363d5022093d131711a150a2d4f776
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:6
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+            hotfix.verify.report.evidence:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        inputHash: e67a2ee868d858ed389d690dada68074d9c922e30a85979669187a25d093c991
+        outcome:
+          actionId: favorites-persistence:6
+          attempt: 1
+          claimToken: portable-bdde723e51125491d75184621bc98c37e4363d5022093d131711a150a2d4f776
+          inputHash: e67a2ee868d858ed389d690dada68074d9c922e30a85979669187a25d093c991
+          outcomeId: 1ad9f729-5d39-4cc9-b6f6-4620c6c772f9
+          output:
+            prBaseBranch: main
+            remote: origin
+            summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+              4480deb 已在 fix/favorites-persistence（base
+              a846d08=origin/main）。歸檔影響：change 目錄移入
+              docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+              spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本 change
+              材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+              等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+              origin；pr 推送並建 PR（base main）。
+            targetBranch: fix/favorites-persistence
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7b7b434dcf74c385eb2f5597eb1a37d5e50eebe83a31ed5812a6fc272ef1499a
+            outcomeId: 1ad9f729-5d39-4cc9-b6f6-4620c6c772f9
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-46ddbdeab232395c7b14b7af547655d22aa5cc2d1c996c05122af694ebebaacb
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:8
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+            hotfix.build.execute:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+            hotfix.verify.report.evidence:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        inputHash: c8f229544bb59147041d881923b338225d70cf0746ccd9684246e41ec8341ea0
+        outcome:
+          actionId: favorites-persistence:8
+          attempt: 1
+          claimToken: portable-46ddbdeab232395c7b14b7af547655d22aa5cc2d1c996c05122af694ebebaacb
+          inputHash: c8f229544bb59147041d881923b338225d70cf0746ccd9684246e41ec8341ea0
+          outcomeId: c17a1b04-27fd-47e4-a7ab-a92ea7758d89
+          output:
+            baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+            deliveryAction: pr
+            deliveryPaths: []
+            prBaseBranch: main
+            remote: origin
+            remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+            targetBranch: fix/favorites-persistence
+            verifiedBranch: fix/favorites-persistence
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 534e3e05bd23569a93992774e43942eb94ebdb4aa34857a10a4ab365c8a57701
+            outcomeId: c17a1b04-27fd-47e4-a7ab-a92ea7758d89
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-0f77ce5b1ff9c6d0dd69c2db8544825ae01e2c38628f1290070d5688179241fe
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: favorites-persistence:9
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+            hotfix.archive.preflight:
+              baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: fix/favorites-persistence
+              verifiedBranch: fix/favorites-persistence
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+            hotfix.build.execute:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+            hotfix.verify.report.evidence:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        inputHash: 913fdf23b3ec6b2f019c1adebb2b65684f915ee49d317b48a821b1259e7c8bf3
+        outcome:
+          actionId: favorites-persistence:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-0f77ce5b1ff9c6d0dd69c2db8544825ae01e2c38628f1290070d5688179241fe
+          inputHash: 913fdf23b3ec6b2f019c1adebb2b65684f915ee49d317b48a821b1259e7c8bf3
+          outcomeId: e0d86cab-c832-45f6-bb5e-b9a818d4190a
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-29-favorites-persistence
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: afe0777709693aacd092131e4f7c2002300a0953bd6680ffcf63dfd2adeaf046
+            outcomeId: e0d86cab-c832-45f6-bb5e-b9a818d4190a
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: favorites-persistence:10
+        input:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+            hotfix.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-29-favorites-persistence
+            hotfix.archive.preflight:
+              baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: fix/favorites-persistence
+              verifiedBranch: fix/favorites-persistence
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+            hotfix.build.execute:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+            hotfix.open.evidence:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+            hotfix.verify.report.evidence:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        inputHash: edced8dafa25fce26a9d1e616ff0fc09ccfb8a69b235b08f00d738340de9a1a2
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: favorites-persistence
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      favorites-persistence:1:
+        results: {}
+        sequence: 1
+      favorites-persistence:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-29-favorites-persistence
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: fix/favorites-persistence
+              verifiedBranch: fix/favorites-persistence
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        sequence: 10
+      favorites-persistence:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+        sequence: 3
+      favorites-persistence:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+        sequence: 4
+      favorites-persistence:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        sequence: 6
+      favorites-persistence:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        sequence: 8
+      favorites-persistence:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: favorites-persistence
+                  changeDir: docs/openspec/changes/favorites-persistence
+                  workspaceBaseline:
+                    ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+                outputs:
+                  hotfix.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                      4480deb 已在 fix/favorites-persistence（base
+                      a846d08=origin/main）。歸檔影響：change 目錄移入
+                      docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                      spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                      change 材料，不含工作區未提交的 Comet
+                      項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+                      僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建
+                      PR（base main）。
+                    targetBranch: fix/favorites-persistence
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: fix/favorites-persistence
+              verifiedBranch: fix/favorites-persistence
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        sequence: 9
+    waits:
+      - id: favorites-persistence:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: favorites-persistence
+            changeDir: docs/openspec/changes/favorites-persistence
+            workspaceBaseline:
+              ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+          outputs:
+            hotfix.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+        proposalHash: 1898e6d29ef2d364b0703bbeb788188b23a447f6f0e5775819abfa15008063f4
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                4480deb 已在 fix/favorites-persistence（base
+                a846d08=origin/main）。歸檔影響：change 目錄移入
+                docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                origin；pr 推送並建 PR（base main）。
+              targetBranch: fix/favorites-persistence
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+              ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        decision:
+          id: classic-archive-1898e6d29ef2d364b0703bbeb788188b23a447f6f0e5775819abfa15008063f4-pr
+          choice: pr
+          proposalHash: 1898e6d29ef2d364b0703bbeb788188b23a447f6f0e5775819abfa15008063f4
+    evidenceWaits:
+      - id: favorites-persistence:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+        receipt:
+          ref: docs/openspec/changes/favorites-persistence
+          contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+          submissionId: 1fcf7ab5-df06-4340-9c51-6794e181f47e
+      - id: favorites-persistence:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                    tests/test_favorites.py -q，HEAD 4480deb）
+                  note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                    .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed
+                    in 0.85s（t21-green.log）
+                  result: passed
+                - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                    d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                  note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/t21-suite.log
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                    dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                    evidence/fav_01_home_marked.png ..
+                    fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/favorites-persistence
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+              ref: docs/openspec/changes/favorites-persistence
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+                  note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                    .superpowers/sdd/favorites-hotfix/verify-suite.log
+                  result: passed
+                - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+                  note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                    未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+                  result: passed
+                - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+                  note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                    error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+                  result: passed
+                - name: spec 一致性與改動範圍核對（light）
+                  note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                    try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2
+                    交付文件，與批准範圍一致，零新依賴
+                  result: passed
+                - name: 獨立集成審查
+                  note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                    文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+          contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+          submissionId: b2f1f957-e524-4861-aa9c-ddc596b8af4a
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: pr
+          proposal:
+            input:
+              change: favorites-persistence
+              changeDir: docs/openspec/changes/favorites-persistence
+              workspaceBaseline:
+                ref: 9f172410-e2fc-4073-9842-c9ae55ffac96
+            outputs:
+              hotfix.archive.prepare:
+                prBaseBranch: main
+                remote: origin
+                summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+                  4480deb 已在 fix/favorites-persistence（base
+                  a846d08=origin/main）。歸檔影響：change 目錄移入
+                  docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+                  spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本
+                  change 材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore
+                  等）。交付目標候選：local 僅本地歸檔提交；push 推送 fix/favorites-persistence 到
+                  origin；pr 推送並建 PR（base main）。
+                targetBranch: fix/favorites-persistence
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-29-favorites-persistence
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 4480debc1c505f997f21f3ada517d47e3d9ac0ab
+          deliveryAction: pr
+          deliveryPaths: []
+          prBaseBranch: main
+          remote: origin
+          remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+          targetBranch: fix/favorites-persistence
+          verifiedBranch: fix/favorites-persistence
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          prBaseBranch: main
+          remote: origin
+          summary: hotfix 收藏持久化（Issue#2）：Verify pass（light，4 passed+1 not-run 審查 off）。實現提交
+            4480deb 已在 fix/favorites-persistence（base
+            a846d08=origin/main）。歸檔影響：change 目錄移入
+            docs/openspec/changes/archive/2026-12-29-favorites-persistence/，delta
+            spec 同步主 spec favorites，驗收報告與 walkthrough.html 隨歸檔；歸檔提交僅含本 change
+            材料，不含工作區未提交的 Comet 項目配置（.qoder/、AGENTS.md、.gitignore 等）。交付目標候選：local
+            僅本地歸檔提交；push 推送 fix/favorites-persistence 到 origin；pr 推送並建 PR（base
+            main）。
+          targetBranch: fix/favorites-persistence
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: 持久化契約回歸測試 RED→GREEN（.\.venv\Scripts\python.exe -m pytest
+                tests/test_favorites.py -q，HEAD 4480deb）
+              note: 修復前 2 failed（app.js 無 localStorage，失敗原因正確，日誌
+                .superpowers/sdd/favorites-hotfix/t11-red.log）；修復後 2 passed in
+                0.85s（t21-green.log）
+              result: passed
+            - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+              note: 48 passed in 26.42s（既有 46＋新增 2），exit 0，前台＋後台零回歸；日誌
+                .superpowers/sdd/favorites-hotfix/t21-suite.log
+              result: passed
+            - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+              note: 6/6 步通過：首頁收藏→刷新仍在；取消→刷新仍取消；首頁收藏→詳情頁「已收藏」；詳情頁刷新仍在（localStorage
+                dsal_favs=["1"]）；詳情頁取消→首頁同步灰；全程 0 個 JS error。截圖
+                evidence/fav_01_home_marked.png ..
+                fav_06_cross_page_unfav.png。根因（純內存 Set）已消除
+              result: passed
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/favorites-persistence
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: bf276a4be6e7212fe3e6ff250bb4009786680c9403bca0ae2d9018aa7466cba6
+          ref: docs/openspec/changes/favorites-persistence
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: 38d6f11a3313d35ee2278715234d0f2bd2ce8dd3114a56bb3eed72d6ef557bdb
+          ref: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: 全量測試新鲜重跑 .\.venv\Scripts\python.exe -m pytest -q（Verify，HEAD 4480deb）
+              note: 48 passed in 20.09s，exit 0，前台＋後台零回歸；日誌
+                .superpowers/sdd/favorites-hotfix/verify-suite.log
+              result: passed
+            - name: 持久化契約回歸 RED→GREEN（pytest tests/test_favorites.py -q）
+              note: 修復前 2 failed（失敗原因正確，t11-red.log）；修復後 2 passed（t21-green.log）；HEAD
+                未變證據仍有效，本輪全量重跑再次覆蓋（48 passed 含該 2 項）
+              result: passed
+            - name: 瀏覽器刷新鏈路復驗（http://127.0.0.1:5001，Browser 子代理）
+              note: 6/6 步通過：收藏→刷新仍在；取消→刷新仍取消；跨頁一致；localStorage dsal_favs=["1"]/[]；0 JS
+                error；截圖 evidence/fav_01..06。代碼自該驗證後無變化（HEAD 4480deb），證據復用有效
+              result: passed
+            - name: spec 一致性與改動範圍核對（light）
+              note: delta spec 4 場景全部核對通過（3 個行為場景由 Browser 證據覆蓋，降級場景由 app.js L3-17
+                try/catch＋類型過濾代碼核驗）；diff a846d08..4480deb 僅 2 交付文件，與批准範圍一致，零新依賴
+              result: passed
+            - name: 獨立集成審查
+              note: reviewMode=off（hotfix 默認配置，Open 已批准）：2
+                文件小範圍缺陷修復，無接口/架構變更，契約回歸＋全量測試＋瀏覽器行為復驗已覆蓋全部驗收場景
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: 1fa0d9c6d7eb10cffe0b18ebc447e769b2565f0c2cb693aea47ec18d64c0cdbc
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

@@ -1,0 +1,37 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "favorites-persistence",
+    "actionId": "favorites-persistence:9",
+    "attempt": 1,
+    "inputHash": "913fdf23b3ec6b2f019c1adebb2b65684f915ee49d317b48a821b1259e7c8bf3",
+    "claimToken": "portable-0f77ce5b1ff9c6d0dd69c2db8544825ae01e2c38628f1290070d5688179241fe"
+  },
+  "activeRef": "docs/openspec/changes/favorites-persistence",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-29-favorites-persistence",
+  "stateRef": "docs/openspec/changes/archive/2026-12-29-favorites-persistence/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/design.md",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/proposal.md",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/specs/favorites/spec.md",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/tasks.md",
+    "docs/openspec/changes/archive/2026-12-29-favorites-persistence/walkthrough.html",
+    "docs/openspec/specs/favorites/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/favorites-persistence/.comet/archive-requirements.json",
+    "docs/openspec/changes/favorites-persistence/.openspec.yaml",
+    "docs/openspec/changes/favorites-persistence/design.md",
+    "docs/openspec/changes/favorites-persistence/proposal.md",
+    "docs/openspec/changes/favorites-persistence/specs/favorites/spec.md",
+    "docs/openspec/changes/favorites-persistence/tasks.md",
+    "docs/openspec/changes/favorites-persistence/walkthrough.html"
+  ]
+}
