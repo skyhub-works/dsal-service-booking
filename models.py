@@ -138,3 +138,99 @@ def get_admin(aid):
         return c.execute(
             f"SELECT {ADMIN_COLS} FROM admins WHERE id=?", (aid,)
         ).fetchone()
+
+
+# 状态白名单；前台仅展示 published
+STATUSES = ("draft", "published", "ended", "cancelled")
+
+# 可由表单写入的内容栏（status/registered 由系统控制）
+_CONTENT_COLS = tuple(c for c in COLS.split(",") if c not in ("status", "registered"))
+
+
+def list_admins():
+    with _conn() as c:
+        return c.execute(
+            "SELECT id,username,role,school,is_active,created_at FROM admins ORDER BY id"
+        ).fetchall()
+
+
+def create_admin(username, password, role, school):
+    try:
+        with _conn() as c:
+            cur = c.execute(
+                "INSERT INTO admins (username,password_hash,role,school,created_at) "
+                "VALUES (?,?,?,?,datetime('now'))",
+                (username, generate_password_hash(password), role, school),
+            )
+            return cur.lastrowid
+    except sqlite3.IntegrityError:
+        raise ValueError(f"用戶名已存在：{username}")
+
+
+def update_admin(aid, school=None, is_active=None):
+    sets, args = [], []
+    if school is not None:
+        sets.append("school=?")
+        args.append(school)
+    if is_active is not None:
+        sets.append("is_active=?")
+        args.append(is_active)
+    if not sets:
+        return False
+    args.append(aid)
+    with _conn() as c:
+        cur = c.execute(f"UPDATE admins SET {','.join(sets)} WHERE id=?", args)
+        return cur.rowcount > 0
+
+
+def list_activities_admin(school=None):
+    sql = "SELECT id,title,school,date,status,created_at FROM activities"
+    args = []
+    if school:
+        sql += " WHERE school=?"
+        args.append(school)
+    sql += " ORDER BY created_at DESC, id DESC"
+    with _conn() as c:
+        return c.execute(sql, args).fetchall()
+
+
+def get_activity_admin(aid):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT id,{COLS},created_at FROM activities WHERE id=?", (aid,)
+        ).fetchone()
+
+
+def create_activity(data):
+    cols = [c for c in _CONTENT_COLS if c in data]
+    values = [data[c] for c in cols]
+    sql = (f"INSERT INTO activities ({','.join(cols)},status,registered,created_at) "
+           f"VALUES ({','.join('?' * len(cols))},'draft',0,datetime('now'))")
+    with _conn() as c:
+        return c.execute(sql, values).lastrowid
+
+
+def update_activity(aid, data):
+    cols = [c for c in _CONTENT_COLS if c in data]
+    if not cols:
+        return False
+    args = [data[c] for c in cols] + [aid]
+    with _conn() as c:
+        cur = c.execute(
+            f"UPDATE activities SET {','.join(c + '=?' for c in cols)} WHERE id=?", args
+        )
+        return cur.rowcount > 0
+
+
+def delete_activity(aid):
+    with _conn() as c:
+        return c.execute("DELETE FROM activities WHERE id=?", (aid,)).rowcount > 0
+
+
+def set_activity_status(aid, status):
+    if status not in STATUSES:
+        raise ValueError(f"非法狀態：{status}")
+    with _conn() as c:
+        return c.execute(
+            "UPDATE activities SET status=? WHERE id=?", (status, aid)
+        ).rowcount > 0
