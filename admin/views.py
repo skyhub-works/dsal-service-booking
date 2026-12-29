@@ -14,6 +14,12 @@ FORM_FIELDS = ("title", "school", "date", "category", "location", "desc", "image
 REQUIRED_FIELDS = ("title", "school", "date", "category", "location")
 
 
+@bp.context_processor
+def inject_current_admin():
+    # 角色感知导航：模板按当前管理员渲染
+    return {"current_admin": current_admin()}
+
+
 @bp.route("/")
 @login_required
 def services():

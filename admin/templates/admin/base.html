@@ -11,7 +11,16 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="{{ url_for('admin.services') }}" class="font-bold">管理後台</a>
       <div class="flex items-center gap-4 text-sm">
-        {# Task 4.2：角色感知导航（账号管理入口/登出按钮/当前用户） #}
+        {% if current_admin %}
+        <a href="{{ url_for('admin.services') }}" class="hover:text-slate-300">服務列表</a>
+        {% if current_admin[3] == 'super' %}
+        <a href="{{ url_for('admin.accounts') }}" class="hover:text-slate-300">賬號管理</a>
+        {% endif %}
+        <span class="text-slate-400">{{ current_admin[1] }}（{{ '超級管理員' if current_admin[3] == 'super' else '機構管理員' }}）</span>
+        <form method="post" action="{{ url_for('admin.logout') }}">
+          <button class="border border-slate-600 rounded px-3 py-1 hover:bg-slate-800">登出</button>
+        </form>
+        {% endif %}
       </div>
     </div>
   </nav>

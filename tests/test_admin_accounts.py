@@ -69,3 +69,17 @@ def test_normal_accounts_forbidden(client, login):
     assert client.get(f"/admin/accounts/{aid}/edit").status_code == 403
     assert client.post(f"/admin/accounts/{aid}/edit", data={
         "school": models.SCHOOLS[0], "is_active": "1"}).status_code == 403
+
+
+def test_nav_role_aware(client, login):
+    login(client, "superadmin")
+    html = client.get("/admin/").get_data(as_text=True)
+    assert "賬號管理" in html
+    assert "/admin/logout" in html
+    assert "superadmin" in html
+    client.post("/admin/logout")
+    login(client, "admin_community")
+    html = client.get("/admin/").get_data(as_text=True)
+    assert "賬號管理" not in html
+    assert "/admin/logout" in html
+    assert "admin_community" in html
