@@ -97,7 +97,7 @@ def init_db():
 
 
 def query_activities(q=None, school=None, category=None):
-    sql = ("SELECT id,school,title,date,category,location,desc,image FROM activities "
+    sql = ("SELECT id,school,title,date,category,location,desc,image,capacity,registered FROM activities "
            "WHERE status='published'")
     args = []
     if q:
