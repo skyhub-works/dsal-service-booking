@@ -40,7 +40,7 @@ python app.py           # http://127.0.0.1:5001
 - Issue#3（TWEAK-01）：列表卡片狀態徽章＋剩餘名額＝tweak 預設（單 change 輕調整）。
 
 ## 演示計劃
-- **Demo 1（預構建＋對照講解）**：clone 本 seed 派生 class repo → Issue#1 五階段 → Issue#2 hotfix → Issue#3 tweak；CI 保留、CD 以本地啟動对照；SOP 供 Kyson 復現。
+- **Demo 1（預構建＋對照講解）**：clone 本 seed 派生 class repo → Issue#1 五階段 → Issue#2 hotfix → Issue#3 tweak；CI 保留、CD 以本地啟動对照；SOP 供復現。
 - **Demo 2（現場 live，30–45min）**：從零 comet init→五階段→測試綠→歸檔，構建迷你服務預約查詢站（本地可運行）。
 
 ## 分支
