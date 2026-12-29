@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>变更说明 · 修复收藏刷新后丢失（Issue#2）：收藏状态从纯内存改为 localStorage 持久化，刷新/重开页面后收藏与取消状态都保留，首页与详情页一致；存储不可用时静默降级，不抛错。</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #fafbfc;
+  --ink: #202a35;
+  --muted: #566575;
+  --line: #dbe2e8;
+  --accent: #245b85;
+  --highlight: #edf3f7;
+  --hover: #e9eef3;
+  --code-bg: #edf0f4;
+  --code-ink: #263443;
+  --success: #236d4f;
+  --failure: #a83131;
+  --text: 15px;
+  --small: 13px;
+  --label: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181d23;
+    --ink: #e4eaf0;
+    --muted: #a4b1be;
+    --line: #35404b;
+    --accent: #94c6ec;
+    --highlight: #222e39;
+    --hover: #27323d;
+    --code-bg: #10161d;
+    --code-ink: #e0e8f0;
+    --success: #8ed8b5;
+    --failure: #ffb0a8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--text)/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: auto; padding: 32px 32px 48px; }
+.eyebrow { color: var(--accent); font-size: var(--label); font-weight: 500; letter-spacing: .08em; }
+h1 { margin: 8px 0 12px; max-width: 32em; font-size: 28px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+h3 { margin: 0 0 4px; color: var(--muted); font-size: var(--label); font-weight: 500; }
+p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+strong { font-weight: 500; }
+.meta { margin-bottom: 24px; color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; }
+.meta p + p { margin-top: 2px; }
+article { padding: 20px 0 12px; border-top: 1px solid var(--line); }
+article header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.number { color: var(--muted); font: var(--label)/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.comparison section { min-width: 0; padding: 12px; }
+.after { background: var(--highlight); border-radius: 4px; }
+.after h3 { color: var(--accent); }
+.reason { margin-top: 12px; font-size: var(--small); color: var(--muted); }
+.reason strong { margin-right: 8px; color: var(--ink); }
+summary { min-height: 44px; padding: 10px 4px; cursor: pointer; font-size: var(--small); font-weight: 500; border-radius: 4px; }
+summary:hover { background: var(--hover); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count, .tag { color: var(--muted); font-size: var(--label); font-weight: 400; }
+.count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.file { min-width: 0; padding: 0 0 16px; scroll-margin-top: 20px; }
+.file:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.file-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.file-heading code { min-width: 0; font-size: var(--small); overflow-wrap: anywhere; }
+.tag { white-space: nowrap; }
+pre { margin: 8px 0 0; padding: 12px 16px; overflow: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 4px; font: var(--small)/1.65 ui-monospace, Consolas, monospace; tab-size: 2; }
+footer { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+footer h2 { margin-bottom: 8px; }
+.check { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.status { padding-top: 2px; font-size: var(--label); font-weight: 500; }
+.passed { color: var(--success); }
+.failed { color: var(--failure); }
+.not-run, .unknown { color: var(--muted); }
+.check p { margin-top: 2px; color: var(--muted); font-size: var(--small); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { padding-block: 12px; }
+.diagram { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+.diagram figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.diagram-svg { display: block; max-width: 100%; height: auto; margin: auto; overflow: visible; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.diagram-svg text { fill: var(--ink); }
+.diagram-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram-svg marker path { fill: var(--muted); }
+.diagram-edge-label { fill: var(--page); }
+.diagram-svg .diagram-edge-text { fill: var(--muted); font-size: 12px; }
+.diagram-node rect { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+.diagram-node.modified rect { fill: var(--highlight); stroke: var(--accent); }
+.diagram-node.added rect { stroke: var(--success); }
+.diagram-node.deleted rect { stroke: var(--failure); stroke-dasharray: 4 3; }
+.diagram-svg .diagram-kind { fill: var(--muted); font-size: 11px; }
+.diagram-node[href] { cursor: pointer; }
+.diagram-node[href]:hover rect, .diagram-node[href]:focus-visible rect { stroke: var(--accent); stroke-width: 2.5; }
+.diagram-node[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.diagram-hint { margin-top: 12px; color: var(--muted); font-size: var(--small); text-align: center; }
+.diagram-comparison { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.diagram-comparison > section { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.diagram-comparison > section > h3 { margin-bottom: 12px; }
+.diagram-compact { display: none; }
+@media (max-width: 999px) {
+  .diagram-wide { display: none; }
+  .diagram-compact { display: block; }
+}
+@media (max-width: 640px) {
+  main { padding: 24px 16px 32px; }
+  h1 { font-size: 24px; }
+  .meta { margin-bottom: 20px; }
+  article { padding-top: 16px; }
+  article header { gap: 8px; }
+  .comparison { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .check { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; }
+  pre { padding: 12px; }
+  .diagram-comparison { grid-template-columns: minmax(0,1fr); }
+  .diagram-comparison > section { padding: 12px 0; border: 0; }
+}
+</style></head><body><main><div class="eyebrow">COMET / 变更说明</div><h1>修复收藏刷新后丢失（Issue#2）：收藏状态从纯内存改为 localStorage 持久化，刷新/重开页面后收藏与取消状态都保留，首页与详情页一致；存储不可用时静默降级，不抛错。</h1><div class="meta"><p>比较范围 · 比较范围 a846d08（main 合并基线）..4480deb（fix/favorites-persistence），仅 2 个交付文件；工作区中未提交的 Comet 项目配置不属于本次成果。</p><p>生成时间 · 2026-12-29T08:33:55.884Z</p></div><figure class="diagram"><figcaption>收藏状态流转（刷新后仍在的关键路径）</figcaption><div class="diagram-wide"><svg class="diagram-svg" width="884" height="102" viewBox="0 0 884 102" role="group" aria-labelledby="walkthrough-diagram-0-wide-title walkthrough-diagram-0-wide-description"><title id="walkthrough-diagram-0-wide-title">收藏状态流转（刷新后仍在的关键路径）</title><desc id="walkthrough-diagram-0-wide-description">点击收藏/取消 → saveFavs() 写回; saveFavs() 写回 → localStorage dsal_favs (setItem); localStorage dsal_favs → 刷新/重开页面 loadFavs() (getItem); 刷新/重开页面 loadFavs() → render() 还原红心/已收藏</desc><defs><marker id="walkthrough-diagram-0-wide-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 132 51 C 164.5 51, 164.5 51, 194 51" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><path class="diagram-edge" d="M 317 51 C 349.5 51, 349.5 51, 379 51" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><rect class="diagram-edge-label" x="321" y="40" width="57" height="22"/><text class="diagram-edge-text" x="349.5" y="55" text-anchor="middle"><tspan x="349.5" dy="0">setItem</tspan></text><path class="diagram-edge" d="M 502 51 C 534.5 51, 534.5 51, 564 51" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><rect class="diagram-edge-label" x="506" y="40" width="57" height="22"/><text class="diagram-edge-text" x="534.5" y="55" text-anchor="middle"><tspan x="534.5" dy="0">getItem</tspan></text><path class="diagram-edge" d="M 687 51 C 719.5 51, 719.5 51, 749 51" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><g class="diagram-node "><rect x="12" y="12" width="120" height="78" rx="5"/><text class="" x="72" y="55" text-anchor="middle"><tspan x="72" dy="0">点击收藏/取消</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-1" aria-label="saveFavs() 写回 · static/js/app.js:32-39"><rect x="197" y="12" width="120" height="78" rx="5"/><text class="diagram-kind" x="257" y="29" text-anchor="middle"><tspan x="257" dy="0">修改</tspan></text><text class="" x="257" y="47" text-anchor="middle"><tspan x="257" dy="0">saveFavs()</tspan><tspan x="257" dy="18">写回</tspan></text></a><g class="diagram-node "><rect x="382" y="12" width="120" height="78" rx="5"/><text class="" x="442" y="46" text-anchor="middle"><tspan x="442" dy="0">localStorage</tspan><tspan x="442" dy="18">dsal_favs</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="刷新/重开页面 loadFavs() · static/js/app.js:1-18"><rect x="567" y="12" width="120" height="78" rx="5"/><text class="diagram-kind" x="627" y="29" text-anchor="middle"><tspan x="627" dy="0">修改</tspan></text><text class="" x="627" y="47" text-anchor="middle"><tspan x="627" dy="0">刷新/重开页面</tspan><tspan x="627" dy="18">loadFavs()</tspan></text></a><g class="diagram-node "><rect x="752" y="12" width="120" height="78" rx="5"/><text class="" x="812" y="37" text-anchor="middle"><tspan x="812" dy="0">render()</tspan><tspan x="812" dy="18">还原红心/已收</tspan><tspan x="812" dy="18">藏</tspan></text></g></svg></div><div class="diagram-compact"><svg class="diagram-svg" width="272" height="558" viewBox="0 0 272 558" role="group" aria-labelledby="walkthrough-diagram-0-compact-title walkthrough-diagram-0-compact-description"><title id="walkthrough-diagram-0-compact-title">收藏状态流转（刷新后仍在的关键路径）</title><desc id="walkthrough-diagram-0-compact-description">点击收藏/取消 → saveFavs() 写回; saveFavs() 写回 → localStorage dsal_favs (setItem); localStorage dsal_favs → 刷新/重开页面 loadFavs() (getItem); 刷新/重开页面 loadFavs() → render() 还原红心/已收藏</desc><defs><marker id="walkthrough-diagram-0-compact-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 136 90 C 136 108, 136 108, 136 123" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 204 C 136 222, 136 222, 136 237" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><rect class="diagram-edge-label" x="107.5" y="211" width="57" height="22"/><text class="diagram-edge-text" x="136" y="226" text-anchor="middle"><tspan x="136" dy="0">setItem</tspan></text><path class="diagram-edge" d="M 136 318 C 136 336, 136 336, 136 351" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><rect class="diagram-edge-label" x="107.5" y="325" width="57" height="22"/><text class="diagram-edge-text" x="136" y="340" text-anchor="middle"><tspan x="136" dy="0">getItem</tspan></text><path class="diagram-edge" d="M 136 432 C 136 450, 136 450, 136 465" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><g class="diagram-node "><rect x="80" y="12" width="112" height="78" rx="5"/><text class="" x="136" y="55" text-anchor="middle"><tspan x="136" dy="0">点击收藏/取消</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-1" aria-label="saveFavs() 写回 · static/js/app.js:32-39"><rect x="80" y="126" width="112" height="78" rx="5"/><text class="diagram-kind" x="136" y="143" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="161" text-anchor="middle"><tspan x="136" dy="0">saveFavs()</tspan><tspan x="136" dy="18">写回</tspan></text></a><g class="diagram-node "><rect x="80" y="240" width="112" height="78" rx="5"/><text class="" x="136" y="274" text-anchor="middle"><tspan x="136" dy="0">localStorage</tspan><tspan x="136" dy="18"> dsal_favs</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="刷新/重开页面 loadFavs() · static/js/app.js:1-18"><rect x="80" y="354" width="112" height="78" rx="5"/><text class="diagram-kind" x="136" y="371" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="389" text-anchor="middle"><tspan x="136" dy="0">刷新/重开页面</tspan><tspan x="136" dy="18"> loadFavs()</tspan></text></a><g class="diagram-node "><rect x="80" y="468" width="112" height="78" rx="5"/><text class="" x="136" y="493" text-anchor="middle"><tspan x="136" dy="0">render()</tspan><tspan x="136" dy="18">还原红心/已收</tspan><tspan x="136" dy="18">藏</tspan></text></g></svg></div><p class="diagram-hint">点击带链接的节点查看相关代码。</p></figure><article><header><span class="number">01</span><h2>收藏状态持久化（根因消除）</h2></header><div class="comparison"><section><h3>原来</h3><p>收藏只存在页面内存 Set 中，刷新即丢；首页/详情页各自独立，互不同步。</p></section><section class="after"><h3>现在</h3><p>初始化用 loadFavs() 从 localStorage（键 dsal_favs，JSON 数组）还原；每次点击收藏/取消后 saveFavs() 写回。两页共用同一存储键，状态天然一致。隐私模式/配额耗尽/数据损坏时 try-catch 降级为内存态，损坏数据重置为空。</p></section></div><p class="reason"><strong>原因</strong> 根因是无持久化：纯内存 Set 生命周期只有当前页面。localStorage 零后端改动、零新依赖即可满足刷新保留与跨页一致。</p><details><summary>查看文件和关键代码 <span class="count">2</span></summary><div class="file" id="walkthrough-file-0-0"><div class="file-heading"><span class="tag">修改</span><code>static/js/app.js:1-18</code></div><pre><code>const FAV_KEY = &quot;dsal_favs&quot;;
+function loadFavs() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(FAV_KEY));
+    return new Set(Array.isArray(ids) ? ids.filter((x) =&gt; typeof x === &quot;string&quot;) : []);
+  } catch (e) { return new Set(); }
+}
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); }
+  catch (e) { /* 隐私模式/配额耗尽：本次会话内仍可用（内存态） */ }
+}
+const favs = loadFavs();</code></pre></div><div class="file" id="walkthrough-file-0-1"><div class="file-heading"><span class="tag">修改</span><code>static/js/app.js:32-39</code></div><pre><code>btn.addEventListener(&quot;click&quot;, () =&gt; {
+  const id = btn.dataset.id;
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  saveFavs();  // 新增：切换后立即持久化
+  render();
+});</code></pre></div></details></article><article><header><span class="number">02</span><h2>持久化契约回归测试</h2></header><div class="comparison"><section><h3>原来</h3><p>无任何测试守卫收藏持久化，回退为纯内存 Set 不会被发现。</p></section><section class="after"><h3>现在</h3><p>新增 2 个 pytest 契约测试：通过 GET /static/js/app.js 断言真实交付物包含 localStorage.setItem/getItem、键 dsal_favs 与 loadFavs() 初始化。修复前运行 2 failed（RED，失败原因正确），修复后 2 passed（GREEN）。</p></section></div><p class="reason"><strong>原因</strong> 项目测试栈为纯 pytest（CI 仅 Python，零新依赖），无 JS runner；契约守卫防回退，真实刷新行为由浏览器验证补足。</p><details><summary>查看文件和关键代码 <span class="count">1</span></summary><div class="file" id="walkthrough-file-1-0"><div class="file-heading"><span class="tag">新增</span><code>tests/test_favorites.py:24-35</code></div><pre><code>def test_favorites_saved_to_localstorage(client):
+    js = _app_js(client)
+    assert &quot;localStorage.setItem&quot; in js
+    assert &quot;dsal_favs&quot; in js
+
+def test_favorites_loaded_on_init(client):
+    js = _app_js(client)
+    assert &quot;localStorage.getItem&quot; in js
+    assert &quot;loadFavs()&quot; in js</code></pre></div></details></article><footer><h2>实际验证</h2><div class="check"><span class="status passed">通过</span><div><strong>Builder 自检（契约回归 RED→GREEN）</strong><p>pytest tests/test_favorites.py -q：修复前 2 failed（app.js 无 localStorage，失败原因正确）→ 修复后 2 passed in 0.85s</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>全量回归（Build＋Verify 新鲜重跑）</strong><p>.\.venv\Scripts\python.exe -m pytest -q：Build 48 passed in 26.42s；Verify 重跑 48 passed in 20.09s，exit 0，前台＋后台零回归</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>浏览器刷新链路复验</strong><p>Browser 子代理 6/6 步通过：收藏→刷新仍在；取消→刷新仍取消；跨页一致；localStorage dsal_favs=[&quot;1&quot;]/[]；0 JS error；截图 evidence/fav_01..06</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>Runtime 检查（guard verify）</strong><p>验收报告 docs/superpowers/reports/2026-12-29-favorites-persistence-verify.md，verifyResult=pass（light）</p></div></div><div class="check"><span class="status not-run">未执行</span><div><strong>独立集成审查</strong><p>reviewMode=off（hotfix 默认配置，Open 已批准）：2 文件小范围修复，契约回归＋全量测试＋浏览器行为复验已覆盖全部验收场景</p></div></div></footer></main><template id="walkthrough-data">eyJzdW1tYXJ5Ijoi5L+u5aSN5pS26JeP5Yi35paw5ZCO5Lii5aSx77yISXNzdWUjMu+8ie+8muaUtuiXj+eKtuaAgeS7jue6r+WGheWtmOaUueS4uiBsb2NhbFN0b3JhZ2Ug5oyB5LmF5YyW77yM5Yi35pawL+mHjeW8gOmhtemdouWQjuaUtuiXj+S4juWPlua2iOeKtuaAgemDveS/neeVme+8jOmmlumhteS4juivpuaDhemhteS4gOiHtO+8m+WtmOWCqOS4jeWPr+eUqOaXtumdmem7mOmZjee6p++8jOS4jeaKm+mUmeOAgiIsInNjb3BlIjoi5q+U6L6D6IyD5Zu0IGE4NDZkMDjvvIhtYWluIOWQiOW5tuWfuue6v++8iS4uNDQ4MGRlYu+8iGZpeC9mYXZvcml0ZXMtcGVyc2lzdGVuY2XvvInvvIzku4UgMiDkuKrkuqTku5jmlofku7bvvJvlt6XkvZzljLrkuK3mnKrmj5DkuqTnmoQgQ29tZXQg6aG555uu6YWN572u5LiN5bGe5LqO5pys5qyh5oiQ5p6c44CCIiwiY2hhbmdlcyI6W3sidGl0bGUiOiLmlLbol4/nirbmgIHmjIHkuYXljJbvvIjmoLnlm6DmtojpmaTvvIkiLCJiZWZvcmUiOiLmlLbol4/lj6rlrZjlnKjpobXpnaLlhoXlrZggU2V0IOS4re+8jOWIt+aWsOWNs+S4ou+8m+mmlumhtS/or6bmg4XpobXlkIToh6rni6znq4vvvIzkupLkuI3lkIzmraXjgIIiLCJhZnRlciI6IuWIneWni+WMlueUqCBsb2FkRmF2cygpIOS7jiBsb2NhbFN0b3JhZ2XvvIjplK4gZHNhbF9mYXZz77yMSlNPTiDmlbDnu4TvvInov5jljp/vvJvmr4/mrKHngrnlh7vmlLbol48v5Y+W5raI5ZCOIHNhdmVGYXZzKCkg5YaZ5Zue44CC5Lik6aG15YWx55So5ZCM5LiA5a2Y5YKo6ZSu77yM54q25oCB5aSp54S25LiA6Ie044CC6ZqQ56eB5qih5byPL+mFjemineiAl+WwvS/mlbDmja7mjZ/lnY/ml7YgdHJ5LWNhdGNoIOmZjee6p+S4uuWGheWtmOaAge+8jOaNn+Wdj+aVsOaNrumHjee9ruS4uuepuuOAgiIsInJlYXNvbiI6IuagueWboOaYr+aXoOaMgeS5heWMlu+8mue6r+WGheWtmCBTZXQg55Sf5ZG95ZGo5pyf5Y+q5pyJ5b2T5YmN6aG16Z2i44CCbG9jYWxTdG9yYWdlIOmbtuWQjuerr+aUueWKqOOAgembtuaWsOS+nei1luWNs+WPr+a7oei2s+WIt+aWsOS/neeVmeS4jui3qOmhteS4gOiHtOOAgiIsImZpbGVzIjpbeyJwYXRoIjoic3RhdGljL2pzL2FwcC5qczoxLTE4Iiwia2luZCI6Im1vZGlmaWVkIiwiY29kZSI6ImNvbnN0IEZBVl9LRVkgPSBcImRzYWxfZmF2c1wiO1xuZnVuY3Rpb24gbG9hZEZhdnMoKSB7XG4gIHRyeSB7XG4gICAgY29uc3QgaWRzID0gSlNPTi5wYXJzZShsb2NhbFN0b3JhZ2UuZ2V0SXRlbShGQVZfS0VZKSk7XG4gICAgcmV0dXJuIG5ldyBTZXQoQXJyYXkuaXNBcnJheShpZHMpID8gaWRzLmZpbHRlcigoeCkgPT4gdHlwZW9mIHggPT09IFwic3RyaW5nXCIpIDogW10pO1xuICB9IGNhdGNoIChlKSB7IHJldHVybiBuZXcgU2V0KCk7IH1cbn1cbmZ1bmN0aW9uIHNhdmVGYXZzKCkge1xuICB0cnkgeyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShGQVZfS0VZLCBKU09OLnN0cmluZ2lmeShbLi4uZmF2c10pKTsgfVxuICBjYXRjaCAoZSkgeyAvKiDpmpDnp4HmqKHlvI8v6YWN6aKd6ICX5bC977ya5pys5qyh5Lya6K+d5YaF5LuN5Y+v55So77yI5YaF5a2Y5oCB77yJICovIH1cbn1cbmNvbnN0IGZhdnMgPSBsb2FkRmF2cygpOyJ9LHsicGF0aCI6InN0YXRpYy9qcy9hcHAuanM6MzItMzkiLCJraW5kIjoibW9kaWZpZWQiLCJjb2RlIjoiYnRuLmFkZEV2ZW50TGlzdGVuZXIoXCJjbGlja1wiLCAoKSA9PiB7XG4gIGNvbnN0IGlkID0gYnRuLmRhdGFzZXQuaWQ7XG4gIGZhdnMuaGFzKGlkKSA/IGZhdnMuZGVsZXRlKGlkKSA6IGZhdnMuYWRkKGlkKTtcbiAgc2F2ZUZhdnMoKTsgIC8vIOaWsOWinu+8muWIh+aNouWQjueri+WNs+aMgeS5heWMllxuICByZW5kZXIoKTtcbn0pOyJ9XX0seyJ0aXRsZSI6IuaMgeS5heWMluWlkee6puWbnuW9kua1i+ivlSIsImJlZm9yZSI6IuaXoOS7u+S9lea1i+ivleWuiOWNq+aUtuiXj+aMgeS5heWMlu+8jOWbnumAgOS4uue6r+WGheWtmCBTZXQg5LiN5Lya6KKr5Y+R546w44CCIiwiYWZ0ZXIiOiLmlrDlop4gMiDkuKogcHl0ZXN0IOWlkee6pua1i+ivle+8mumAmui/hyBHRVQgL3N0YXRpYy9qcy9hcHAuanMg5pat6KiA55yf5a6e5Lqk5LuY54mp5YyF5ZCrIGxvY2FsU3RvcmFnZS5zZXRJdGVtL2dldEl0ZW3jgIHplK4gZHNhbF9mYXZzIOS4jiBsb2FkRmF2cygpIOWIneWni+WMluOAguS/ruWkjeWJjei/kOihjCAyIGZhaWxlZO+8iFJFRO+8jOWksei0peWOn+WboOato+ehru+8ie+8jOS/ruWkjeWQjiAyIHBhc3NlZO+8iEdSRUVO77yJ44CCIiwicmVhc29uIjoi6aG555uu5rWL6K+V5qCI5Li657qvIHB5dGVzdO+8iENJIOS7hSBQeXRob27vvIzpm7bmlrDkvp3otZbvvInvvIzml6AgSlMgcnVubmVy77yb5aWR57qm5a6I5Y2r6Ziy5Zue6YCA77yM55yf5a6e5Yi35paw6KGM5Li655Sx5rWP6KeI5Zmo6aqM6K+B6KGl6Laz44CCIiwiZmlsZXMiOlt7InBhdGgiOiJ0ZXN0cy90ZXN0X2Zhdm9yaXRlcy5weToyNC0zNSIsImtpbmQiOiJhZGRlZCIsImNvZGUiOiJkZWYgdGVzdF9mYXZvcml0ZXNfc2F2ZWRfdG9fbG9jYWxzdG9yYWdlKGNsaWVudCk6XG4gICAganMgPSBfYXBwX2pzKGNsaWVudClcbiAgICBhc3NlcnQgXCJsb2NhbFN0b3JhZ2Uuc2V0SXRlbVwiIGluIGpzXG4gICAgYXNzZXJ0IFwiZHNhbF9mYXZzXCIgaW4ganNcblxuZGVmIHRlc3RfZmF2b3JpdGVzX2xvYWRlZF9vbl9pbml0KGNsaWVudCk6XG4gICAganMgPSBfYXBwX2pzKGNsaWVudClcbiAgICBhc3NlcnQgXCJsb2NhbFN0b3JhZ2UuZ2V0SXRlbVwiIGluIGpzXG4gICAgYXNzZXJ0IFwibG9hZEZhdnMoKVwiIGluIGpzIn1dfV0sInZlcmlmaWNhdGlvbiI6W3sibGFiZWwiOiJCdWlsZGVyIOiHquajgO+8iOWlkee6puWbnuW9kiBSRUTihpJHUkVFTu+8iSIsInN0YXR1cyI6InBhc3NlZCIsImRldGFpbCI6InB5dGVzdCB0ZXN0cy90ZXN0X2Zhdm9yaXRlcy5weSAtce+8muS/ruWkjeWJjSAyIGZhaWxlZO+8iGFwcC5qcyDml6AgbG9jYWxTdG9yYWdl77yM5aSx6LSl5Y6f5Zug5q2j56Gu77yJ4oaSIOS/ruWkjeWQjiAyIHBhc3NlZCBpbiAwLjg1cyJ9LHsibGFiZWwiOiLlhajph4/lm57lvZLvvIhCdWlsZO+8i1ZlcmlmeSDmlrDpspzph43ot5HvvIkiLCJzdGF0dXMiOiJwYXNzZWQiLCJkZXRhaWwiOiIuXFwudmVudlxcU2NyaXB0c1xccHl0aG9uLmV4ZSAtbSBweXRlc3QgLXHvvJpCdWlsZCA0OCBwYXNzZWQgaW4gMjYuNDJz77ybVmVyaWZ5IOmHjei3kSA0OCBwYXNzZWQgaW4gMjAuMDlz77yMZXhpdCAw77yM5YmN5Y+w77yL5ZCO5Y+w6Zu25Zue5b2SIn0seyJsYWJlbCI6Iua1j+iniOWZqOWIt+aWsOmTvui3r+WkjemqjCIsInN0YXR1cyI6InBhc3NlZCIsImRldGFpbCI6IkJyb3dzZXIg5a2Q5Luj55CGIDYvNiDmraXpgJrov4fvvJrmlLbol4/ihpLliLfmlrDku43lnKjvvJvlj5bmtojihpLliLfmlrDku43lj5bmtojvvJvot6jpobXkuIDoh7TvvJtsb2NhbFN0b3JhZ2UgZHNhbF9mYXZzPVtcIjFcIl0vW13vvJswIEpTIGVycm9y77yb5oiq5Zu+IGV2aWRlbmNlL2Zhdl8wMS4uMDYifSx7ImxhYmVsIjoiUnVudGltZSDmo4Dmn6XvvIhndWFyZCB2ZXJpZnnvvIkiLCJzdGF0dXMiOiJwYXNzZWQiLCJkZXRhaWwiOiLpqozmlLbmiqXlkYogZG9jcy9zdXBlcnBvd2Vycy9yZXBvcnRzLzIwMjYtMTItMjktZmF2b3JpdGVzLXBlcnNpc3RlbmNlLXZlcmlmeS5tZO+8jHZlcmlmeVJlc3VsdD1wYXNz77yIbGlnaHTvvIkifSx7ImxhYmVsIjoi54us56uL6ZuG5oiQ5a6h5p+lIiwic3RhdHVzIjoibm90LXJ1biIsImRldGFpbCI6InJldmlld01vZGU9b2Zm77yIaG90Zml4IOm7mOiupOmFjee9ru+8jE9wZW4g5bey5om55YeG77yJ77yaMiDmlofku7blsI/ojIPlm7Tkv67lpI3vvIzlpZHnuqblm57lvZLvvIvlhajph4/mtYvor5XvvIvmtY/op4jlmajooYzkuLrlpI3pqozlt7Lopobnm5blhajpg6jpqozmlLblnLrmma8ifV0sImRpYWdyYW1zIjpbeyJ0eXBlIjoiZmxvdyIsInRpdGxlIjoi5pS26JeP54q25oCB5rWB6L2s77yI5Yi35paw5ZCO5LuN5Zyo55qE5YWz6ZSu6Lev5b6E77yJIiwibm9kZXMiOlt7ImlkIjoiY2xpY2siLCJsYWJlbCI6IueCueWHu+aUtuiXjy/lj5bmtogifSx7ImlkIjoic2F2ZSIsImxhYmVsIjoic2F2ZUZhdnMoKSDlhpnlm54iLCJmaWxlIjoic3RhdGljL2pzL2FwcC5qczozMi0zOSIsImtpbmQiOiJtb2RpZmllZCJ9LHsiaWQiOiJzdG9yZSIsImxhYmVsIjoibG9jYWxTdG9yYWdlIGRzYWxfZmF2cyJ9LHsiaWQiOiJsb2FkIiwibGFiZWwiOiLliLfmlrAv6YeN5byA6aG16Z2iIGxvYWRGYXZzKCkiLCJmaWxlIjoic3RhdGljL2pzL2FwcC5qczoxLTE4Iiwia2luZCI6Im1vZGlmaWVkIn0seyJpZCI6InJlbmRlciIsImxhYmVsIjoicmVuZGVyKCkg6L+Y5Y6f57qi5b+DL+W3suaUtuiXjyJ9XSwiZWRnZXMiOlt7ImZyb20iOiJjbGljayIsInRvIjoic2F2ZSJ9LHsiZnJvbSI6InNhdmUiLCJ0byI6InN0b3JlIiwibGFiZWwiOiJzZXRJdGVtIn0seyJmcm9tIjoic3RvcmUiLCJ0byI6ImxvYWQiLCJsYWJlbCI6ImdldEl0ZW0ifSx7ImZyb20iOiJsb2FkIiwidG8iOiJyZW5kZXIifV19XX0=</template></body></html>
