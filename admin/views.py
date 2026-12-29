@@ -182,6 +182,10 @@ def account_edit(aid):
         # super 賬號不绑機構；school 未提交時 update_admin 不更新該欄
         school = request.form.get("school") or None
         is_active = 1 if request.form.get("is_active") == "1" else 0
+        # 唯一 super 不可停用（含自我停用），避免後台永久鎖死
+        if account[3] == "super" and is_active == 0:
+            flash("不可停用超級管理員賬號")
+            return redirect(url_for("admin.accounts"))
         models.update_admin(aid, school=school, is_active=is_active)
         return redirect(url_for("admin.accounts"))
     return render_template("admin/account_form.html", schools=models.SCHOOLS,

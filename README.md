@@ -15,7 +15,7 @@
 - 入口：`http://127.0.0.1:5001/admin`（未登入自動重定向登錄頁）。
 - 服務管理：創建／編輯／刪除／發布／取消發布／設置狀態；列表五欄（服務名稱／服務機構／服務時間／當前狀態／創建時間）。
 - 狀態機：`draft`（草稿）→ `published`（已發布）可互轉；`ended`（已結束）／`cancelled`（已取消）可任意設置；前台僅顯示 published。
-- 權限：超級管理員（super）管理全部服務與管理員賬號；機構管理員（normal）僅能管理自己機構的服務，越權一律 HTTP 403；停用賬號即時失效（既有登入下一請求即被登出）。
+- 權限：超級管理員（super）管理全部服務與管理員賬號；機構管理員（normal）僅能管理自己機構的服務，越權一律 HTTP 403；停用賬號即時失效（既有登入下一請求即被登出）；超級管理員賬號不可停用（防後台鎖死）。
 
 ### 默認賬號（僅演示，生產必改）
 | 用戶名 | 角色 | 負責機構 |
@@ -53,7 +53,7 @@ evidence/         # 基线截图（reskin_home / reskin_detail）
 ```
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q     # 43 passed（前台 4＋後台 39）
+python -m pytest -q     # 44 passed（前台 4＋後台 40）
 python app.py           # http://127.0.0.1:5001（後台 /admin）
 ```
 

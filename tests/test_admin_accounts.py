@@ -83,3 +83,13 @@ def test_nav_role_aware(client, login):
     assert "賬號管理" not in html
     assert "/admin/logout" in html
     assert "admin_community" in html
+
+
+def test_super_cannot_disable_super_account(client, login):
+    login(client, "superadmin")
+    super_id = models.get_admin_by_username("superadmin")[0]
+    resp = client.post(f"/admin/accounts/{super_id}/edit",
+                       data={"is_active": "0"}, follow_redirects=True)
+    assert "不可停用超級管理員賬號" in resp.get_data(as_text=True)
+    assert models.get_admin(super_id)[5] == 1
+    assert client.get("/admin/").status_code == 200
