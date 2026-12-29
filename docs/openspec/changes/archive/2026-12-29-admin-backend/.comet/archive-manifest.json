@@ -1,0 +1,46 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "admin-backend",
+    "actionId": "admin-backend:24",
+    "attempt": 1,
+    "inputHash": "6dbfb232f88493388c582890ce48889fbf5e2d8a256929416321e9afe3ef0115",
+    "claimToken": "portable-cf1a5a52344bd47a19f025ac27a08dbab508424dfd531b2678d36431bbff8ff1"
+  },
+  "activeRef": "docs/openspec/changes/admin-backend",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-29-admin-backend",
+  "stateRef": "docs/openspec/changes/archive/2026-12-29-admin-backend/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/design.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/proposal.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/specs/admin-accounts/spec.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/specs/admin-auth/spec.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/specs/service-admin/spec.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/tasks.md",
+    "docs/openspec/changes/archive/2026-12-29-admin-backend/walkthrough.html",
+    "docs/openspec/specs/admin-accounts/spec.md",
+    "docs/openspec/specs/admin-auth/spec.md",
+    "docs/openspec/specs/service-admin/spec.md",
+    "docs/superpowers/plans/2026-12-29-admin-backend.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/admin-backend/.comet/archive-requirements.json",
+    "docs/openspec/changes/admin-backend/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/admin-backend/.openspec.yaml",
+    "docs/openspec/changes/admin-backend/design.md",
+    "docs/openspec/changes/admin-backend/proposal.md",
+    "docs/openspec/changes/admin-backend/specs/admin-accounts/spec.md",
+    "docs/openspec/changes/admin-backend/specs/admin-auth/spec.md",
+    "docs/openspec/changes/admin-backend/specs/service-admin/spec.md",
+    "docs/openspec/changes/admin-backend/tasks.md",
+    "docs/openspec/changes/admin-backend/walkthrough.html"
+  ]
+}
