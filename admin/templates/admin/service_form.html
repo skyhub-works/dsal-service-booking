@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% block title %}服務表單{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white rounded-lg shadow p-6">
+  <h1 class="text-xl font-bold mb-4">{{ '編輯服務' if 'edit' in action else '新建服務' }}</h1>
+  <form method="post" action="{{ action }}" class="grid md:grid-cols-2 gap-4">
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">服務名稱 *</label>
+      <input name="title" value="{{ data.title }}" required class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">服務機構 *</label>
+      {% if is_super %}
+      <select name="school" class="w-full border rounded px-3 py-2">
+        {% for s in schools %}
+        <option value="{{ s }}" {% if data.school == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      {# normal 固定本机构：禁用显示＋隐藏值提交 #}
+      <input value="{{ data.school }}" disabled class="w-full border rounded px-3 py-2 bg-slate-100">
+      <input type="hidden" name="school" value="{{ data.school }}">
+      {% endif %}
+    </div>
+    <div>
+      <label class="block text-sm mb-1">服務時間 *</label>
+      <input name="date" type="date" value="{{ data.date }}" required class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">分類 *</label>
+      <select name="category" class="w-full border rounded px-3 py-2">
+        {% for c in categories %}
+        <option value="{{ c }}" {% if data.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">地點 *</label>
+      <input name="location" value="{{ data.location }}" required class="w-full border rounded px-3 py-2">
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">簡介</label>
+      <input name="desc" value="{{ data.desc }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">圖片代號（static/img 下名稱）</label>
+      <input name="image" value="{{ data.image }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">主辦單位</label>
+      <input name="organizer" value="{{ data.organizer }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">聯絡方式</label>
+      <input name="contact" value="{{ data.contact }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">名額</label>
+      <input name="capacity" type="number" min="0" value="{{ data.capacity }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">費用</label>
+      <input name="fee" value="{{ data.fee }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">報名截止</label>
+      <input name="deadline" type="date" value="{{ data.deadline }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">標籤（以 | 分隔）</label>
+      <input name="tags" value="{{ data.tags }}" class="w-full border rounded px-3 py-2">
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">流程（以 | 分隔）</label>
+      <textarea name="agenda" rows="2" class="w-full border rounded px-3 py-2">{{ data.agenda }}</textarea>
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">詳細介紹（換行分段）</label>
+      <textarea name="longdesc" rows="4" class="w-full border rounded px-3 py-2">{{ data.longdesc }}</textarea>
+    </div>
+    <div class="md:col-span-2 flex gap-3">
+      <button class="bg-slate-900 text-white rounded px-6 py-2">保存</button>
+      <a href="{{ url_for('admin.services') }}" class="rounded px-6 py-2 border">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

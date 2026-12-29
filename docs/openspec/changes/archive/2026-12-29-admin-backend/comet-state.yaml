@@ -1,0 +1,2944 @@
+# comet-execution: managed-run
+change_id: 4e77c1e3-fe82-40d8-86fe-518d92d4ce64
+workflow: full
+language: zh-CN
+phase: archive
+context_compression: off
+build_mode: executing-plans
+build_pause: null
+subagent_dispatch: null
+tdd_mode: tdd
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: true
+base_ref: 0536f34d887352537439879ebfd1f4f539335263
+design_doc: docs/openspec/changes/archive/2026-12-29-admin-backend/design.md
+plan: docs/superpowers/plans/2026-12-29-admin-backend.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+branch_status: pending
+created_at: 2026-12-29
+verified_at: 2026-12-29
+archive_confirmation: confirmed
+archived: true
+bound_branch: feature/admin-backend
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: 505e7da9ccb2d8f30617c76a31997844e6efbd381bd29d1eb8ee59f883912986
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: admin-backend
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 9b269b8054fa09cc4bf846773c9f2c9b640c6fd3c2092f504ee0342de921dcdf
+    input:
+      change: admin-backend
+      changeDir: docs/openspec/changes/admin-backend
+      workspaceBaseline:
+        ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 0536f34d887352537439879ebfd1f4f539335263
+      boundBranch: feature/admin-backend
+      branchStatus: pending
+      buildMode: executing-plans
+      buildPause: null
+      checkEpoch: 8
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-29
+      designDoc: docs/openspec/changes/archive/2026-12-29-admin-backend/design.md
+      directOverride: false
+      handoffContext: docs/openspec/changes/archive/2026-12-29-admin-backend/proposal.md
+      handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+      isolation: current
+      language: zh-CN
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-29-admin-backend.md
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: tdd
+      verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      verifiedAt: 2026-12-29
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 25
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-2fb05087a7aa91c53fb2e91d3f721abd7aef562d969afde501e614beb7cfd3d4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:1
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+        outcome:
+          actionId: admin-backend:1
+          attempt: 1
+          claimToken: portable-2fb05087a7aa91c53fb2e91d3f721abd7aef562d969afde501e614beb7cfd3d4
+          inputHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+          outcomeId: 46d24139-798b-4c5e-ba0a-6d27161388f2
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 980999250203d5aa8e80b151125a2c8f946886ba90485e64268ee7d3ef453000
+            outcomeId: 46d24139-798b-4c5e-ba0a-6d27161388f2
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-e72e9fdb33d96f37c6c604fa74d4f4e2848ff2bc1fdecba01e4b2c7789f34532
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:4
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: bff9ebb2eed30a3b6b1e80fb1bf96c3aa6c346992b6c6fe25796818c561d8f8b
+        outcome:
+          actionId: admin-backend:4
+          attempt: 1
+          claimToken: portable-e72e9fdb33d96f37c6c604fa74d4f4e2848ff2bc1fdecba01e4b2c7789f34532
+          inputHash: bff9ebb2eed30a3b6b1e80fb1bf96c3aa6c346992b6c6fe25796818c561d8f8b
+          outcomeId: admin-backend:4:1:executor-result
+          output:
+            contentHash: bff9ebb2eed30a3b6b1e80fb1bf96c3aa6c346992b6c6fe25796818c561d8f8b
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e8cbc034ddccb58cd08849a9bc1f1220205ecba6c60298451f98dff5d4a75747
+            outcomeId: admin-backend:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-eaf708dadbe961a5ae7f7e76b36fa163472021e17b9cf2cee6771fe2f6547a1f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:5
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+        outcome:
+          actionId: admin-backend:5
+          attempt: 1
+          claimToken: portable-eaf708dadbe961a5ae7f7e76b36fa163472021e17b9cf2cee6771fe2f6547a1f
+          inputHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+          outcomeId: 699a4d52-6966-49b4-a0fa-08d9c59b06b6
+          output:
+            handoffContext: docs/openspec/changes/admin-backend/proposal.md
+            handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+            proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+              session＋Werkzeug 密碼哈希、admin/
+              blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal
+              機構範圍強制 403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+              draft/published/ended/cancelled、Jinja2+Tailwind
+              服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+              superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+              admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+              環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+              Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README 警示與
+              SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量 pytest
+              綠＋CI 不變。
+            requirementsEvidence:
+              ref: docs/openspec/changes/admin-backend
+            sourceEvidence:
+              ref: docs/openspec/changes/admin-backend
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e0ca4a40008ff5b62765e8d3413bd20a1102e1b5ff01dd1415d313c29748c7a3
+            outcomeId: 699a4d52-6966-49b4-a0fa-08d9c59b06b6
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-bff3303c66e7de805f19ece74ef7d787d4c66075e2e93448380f7b0e65d8a9ca
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:7
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+        outcome:
+          actionId: admin-backend:7
+          attempt: 1
+          claimToken: portable-bff3303c66e7de805f19ece74ef7d787d4c66075e2e93448380f7b0e65d8a9ca
+          inputHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+          outcomeId: 5de53c3b-2c64-4b7c-a2e8-982b1bb11114
+          output:
+            designDoc: docs/openspec/changes/admin-backend/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 20a2973338285959d15999a047a5a721e97693a0ad2be0a3ba93651ecd70778e
+            outcomeId: 5de53c3b-2c64-4b7c-a2e8-982b1bb11114
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-1ad049cdb790d59874e29a7a7b0b2870389a83376968f6539575e16900dfd6eb
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:9
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 11acad7f4c144c9a933fdfcb46cd3cb372ee53c48c6b4e1fa9a32729c5a479a2
+        outcome:
+          actionId: admin-backend:9
+          attempt: 1
+          claimToken: portable-1ad049cdb790d59874e29a7a7b0b2870389a83376968f6539575e16900dfd6eb
+          inputHash: 11acad7f4c144c9a933fdfcb46cd3cb372ee53c48c6b4e1fa9a32729c5a479a2
+          outcomeId: 00f5761d-8fe1-4855-9023-f68714ada9d7
+          output:
+            boundBranch: feature/admin-backend
+            buildMode: executing-plans
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: null
+            tddMode: tdd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7ea0085677b08745667980dcbe949801b40f0c1e1de12115a9dfbec35234af87
+            outcomeId: 00f5761d-8fe1-4855-9023-f68714ada9d7
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-76f4a8930c0b72430f189df088d1c60c054080f23c5641d09e8c4cec3d6b8619
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:11
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+        outcome:
+          actionId: admin-backend:11
+          attempt: 1
+          claimToken: portable-76f4a8930c0b72430f189df088d1c60c054080f23c5641d09e8c4cec3d6b8619
+          inputHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+          outcomeId: 6bfa943d-4bd6-4ea6-bdd1-d469b81e0e4d
+          output:
+            designEvidence:
+              contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+              ref: docs/openspec/changes/admin-backend/design.md
+            plan: docs/superpowers/plans/2026-12-29-admin-backend.md
+            planEvidence:
+              contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+              ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b524031d7855cd09cc434fbc16aaf8d804bc48354c9130b8e4287b85669c1ffe
+            outcomeId: 6bfa943d-4bd6-4ea6-bdd1-d469b81e0e4d
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: d2103768
+          token: portable-ec68b45868053573238fd2d203328756038546b5e26fbadc12b8c136413a7045
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:13
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 8c51988e43d928bc89eeaccab08a79a485ef6060767ec95c2634a02b3b4ff77b
+        outcome:
+          actionId: admin-backend:13
+          attempt: 1
+          claimToken: portable-ec68b45868053573238fd2d203328756038546b5e26fbadc12b8c136413a7045
+          inputHash: 8c51988e43d928bc89eeaccab08a79a485ef6060767ec95c2634a02b3b4ff77b
+          outcomeId: cb1ddefb-46b5-491e-a6e5-70acce616d3e
+          output:
+            checks:
+              - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                  d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+                note: 43 passed（前台基線 4＋後台 39），exit 0；日誌
+                  .superpowers/sdd/2026-12-29-admin-backend/task-5.2-tests.log；每任務
+                  TDD RED→GREEN，提交鏈 0536f34..5edafed 共 12 commits
+                result: passed
+              - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+                note: 10/10 步通過：首頁管理後台入口→未登入重定向登錄頁→superadmin
+                  登錄五欄列表（含賬號管理導航）→創建服務（草稿）→發布→前台可見→取消發布→前台隱藏→admin_job
+                  僅見本機構且無賬號管理→刪除清理；截圖 evidence/admin_01_home.png ..
+                  admin_10_cleanup.png（evidence/ 按既有約定 gitignore）
+                result: passed
+              - name: 前台零回歸核對（query_activities/get_activity 簽名與 SQL、既有 4 測試）
+                note: 既有 tests/test_app.py 4 測試未改且全綠；唯一前台模板改動為 detail.html 進度條除零保護（capacity=0
+                  時顯示 0%，既有種子行為不變）與 index.html 導航新增 /admin 鏈接；Task 3.3 Ruling
+                  已記錄於 ledger
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: f4ac61d16626a0e02983c22ca1175cb0cdb92561028c3b605963629cc5d87e20
+            outcomeId: cb1ddefb-46b5-491e-a6e5-70acce616d3e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-f54198f11060ce5ffcd88cc613c748a6a17be74bcf9c70e5adea95c4e71ac1fb
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:14
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: c5b16757a5d40ee97de4bb559adc6e5f9947462d96bcfdeb55ed9b9afbd82dc8
+        outcome:
+          actionId: admin-backend:14
+          attempt: 1
+          claimToken: portable-f54198f11060ce5ffcd88cc613c748a6a17be74bcf9c70e5adea95c4e71ac1fb
+          inputHash: c5b16757a5d40ee97de4bb559adc6e5f9947462d96bcfdeb55ed9b9afbd82dc8
+          outcomeId: 2be8add9-97b2-49d0-a2fa-c523abaaaa88
+          output:
+            checks:
+              - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                  d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+                  55bc14d）"
+                note: 46 passed in 25.27s（前台 4＋後台 42），exit 0；含 Verify 修復守衛測試
+                  test_super_cannot_disable_super_account（RED→GREEN）與 2
+                  個場景覆蓋補齊測試；Build 階段各任務日誌
+                  .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+                result: passed
+              - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+                note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+                  evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+                  af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest 測試覆蓋
+                result: passed
+              - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+                note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+                  自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於
+                  ledger 與報告；審查包 review-0536f34..5edafed.diff
+                result: passed
+              - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+                note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+                  個純測試，commit 55bc14d）；映射表見
+                  docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+                result: passed
+              - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+                note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+                  入口為 ledger Ruling 批准的最小改動
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 341502556e04b1740c8faf40b355862535e95ab1234e58e857c1c9aa3f0f4483
+            outcomeId: 2be8add9-97b2-49d0-a2fa-c523abaaaa88
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-088a8636c11ffb7d07b5ef56f154724ff404ba35c58ac87de1ff9a3bcde778d0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:16
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: aa8340458e31777857587b6d83c78a9b5a19e66e2e86d9a9ce8f8d50707abe67
+        outcome:
+          actionId: admin-backend:16
+          attempt: 1
+          claimToken: portable-088a8636c11ffb7d07b5ef56f154724ff404ba35c58ac87de1ff9a3bcde778d0
+          inputHash: aa8340458e31777857587b6d83c78a9b5a19e66e2e86d9a9ce8f8d50707abe67
+          outcomeId: 8be8de81-d70b-4c07-b1d3-c9abdccccbff
+          output:
+            summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+              commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+              權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+              零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+              docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+              移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+              產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+              塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+              origin=github.com/skyhub-works/dsal-service-booking.git，PR base 候選
+              main。尚未取得歸檔/push/PR 授權。
+            targetBranch: feature/admin-backend
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c38a5735f16e42e424d52e75669954d6a85f25923208af0698ef77072739e14b
+            outcomeId: 8be8de81-d70b-4c07-b1d3-c9abdccccbff
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-af43873d641a79c37eac84df6bc7e74fe3f34eb5458b5bdf2a9afd841d7cab7c
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:19
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: f664a678920023c096f1c72ce266679ffb65fb37a72fccd878c1b7ac2676a185
+        outcome:
+          actionId: admin-backend:19
+          attempt: 1
+          claimToken: portable-af43873d641a79c37eac84df6bc7e74fe3f34eb5458b5bdf2a9afd841d7cab7c
+          inputHash: f664a678920023c096f1c72ce266679ffb65fb37a72fccd878c1b7ac2676a185
+          outcomeId: 7cab4495-4112-4632-9ae9-c68d190efa27
+          output:
+            checks:
+              - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                  d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+                  55bc14d）"
+                note: 復驗重跑（Archive 提案補目標後 reverify，代碼未變 HEAD 55bc14d）：46 passed in 25.13s（前台
+                  4＋後台 42），exit 0；含 Verify 修復守衛測試
+                  test_super_cannot_disable_super_account（RED→GREEN）與 2
+                  個場景覆蓋補齊測試；Build 階段各任務日誌
+                  .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+                result: passed
+              - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+                note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+                  evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+                  af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest
+                  測試覆蓋；本輪復驗代碼未變（HEAD 55bc14d），證據沿用
+                result: passed
+              - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+                note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+                  自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於
+                  ledger 與報告；審查包 review-0536f34..5edafed.diff
+                result: passed
+              - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+                note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+                  個純測試，commit 55bc14d）；映射表見
+                  docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+                result: passed
+              - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+                note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+                  入口為 ledger Ruling 批准的最小改動
+                result: passed
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4addf3e5f55b94dac0b1086e82a99bb6c3cab445c808c11d4015aec5f119a60f
+            outcomeId: 7cab4495-4112-4632-9ae9-c68d190efa27
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-bf3bb8416a1db34491d1223b04a8193b60bf7d8e47c368fb6ddea2d157060d1e
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:21
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 12e5d403c7b5a6dc067bfc26aa8dd13b6549dbc284b665d0d8d58c1204bf38fb
+        outcome:
+          actionId: admin-backend:21
+          attempt: 1
+          claimToken: portable-bf3bb8416a1db34491d1223b04a8193b60bf7d8e47c368fb6ddea2d157060d1e
+          inputHash: 12e5d403c7b5a6dc067bfc26aa8dd13b6549dbc284b665d0d8d58c1204bf38fb
+          outcomeId: 458194a7-0a5c-4c51-bc32-ea0b6d7d55fb
+          output:
+            prBaseBranch: main
+            remote: origin
+            summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+              commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+              權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+              零回歸＋後台 42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+              docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+              移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+              產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+              塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式 pr（用戶已於
+              AskUserQuestion 確認）：推送 feature/admin-backend 到
+              origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標 main
+              的 PR，不直接改動 main。
+            targetBranch: feature/admin-backend
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c8e1c8bb68d78aca74c1ccd467d0f6a6b1a66e55b55028b57159f2d8b82b55be
+            outcomeId: 458194a7-0a5c-4c51-bc32-ea0b6d7d55fb
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-cda226faa9cd57654d4efa383aa85848670b2f5c056bb028b2178ec4ae4758a4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:23
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 0441cb5bdd4e59f3e48f54be9914f64ac706840127fc1847e7f6b426e02953a8
+        outcome:
+          actionId: admin-backend:23
+          attempt: 1
+          claimToken: portable-cda226faa9cd57654d4efa383aa85848670b2f5c056bb028b2178ec4ae4758a4
+          inputHash: 0441cb5bdd4e59f3e48f54be9914f64ac706840127fc1847e7f6b426e02953a8
+          outcomeId: 089b0c45-2062-4194-aec1-6b62108089b3
+          output:
+            baseCommit: 55bc14dd11f25eaf1af836e1e4221f027079b4fe
+            deliveryAction: pr
+            deliveryPaths: []
+            prBaseBranch: main
+            remote: origin
+            remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+            targetBranch: feature/admin-backend
+            verifiedBranch: feature/admin-backend
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 1eb9362b05b2497ee9a04d18d3c49d37f7f3ac6d49588524aac8546320df7b92
+            outcomeId: 089b0c45-2062-4194-aec1-6b62108089b3
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-cf1a5a52344bd47a19f025ac27a08dbab508424dfd531b2678d36431bbff8ff1
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: admin-backend:24
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 6dbfb232f88493388c582890ce48889fbf5e2d8a256929416321e9afe3ef0115
+        outcome:
+          actionId: admin-backend:24
+          artifacts: []
+          attempt: 1
+          claimToken: portable-cf1a5a52344bd47a19f025ac27a08dbab508424dfd531b2678d36431bbff8ff1
+          inputHash: 6dbfb232f88493388c582890ce48889fbf5e2d8a256929416321e9afe3ef0115
+          outcomeId: daa36e82-987a-417a-9064-ff49f95ff58f
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-29-admin-backend
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8ea8d293d99d0aea0a06389e00f3d6bafca81792eb5a086aa7e09a7f03234411
+            outcomeId: daa36e82-987a-417a-9064-ff49f95ff58f
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: admin-backend:25
+        input:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs: {}
+        inputHash: 5f564557aacfa4f6ee5e2b300c23ea5ba6d9a77f527e0e657f764c5fb0cbd8da
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: admin-backend
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      admin-backend:1:
+        results: {}
+        sequence: 1
+      admin-backend:11:
+        results: {}
+        sequence: 11
+      admin-backend:13:
+        results: {}
+        sequence: 13
+      admin-backend:14:
+        results: {}
+        sequence: 14
+      admin-backend:16:
+        results: {}
+        sequence: 16
+      admin-backend:19:
+        results: {}
+        sequence: 19
+      admin-backend:21:
+        results: {}
+        sequence: 21
+      admin-backend:23:
+        results: {}
+        sequence: 23
+      admin-backend:24:
+        results: {}
+        sequence: 24
+      admin-backend:25:
+        results: {}
+        sequence: 25
+      admin-backend:4:
+        results: {}
+        sequence: 4
+      admin-backend:5:
+        results: {}
+        sequence: 5
+      admin-backend:7:
+        results: {}
+        sequence: 7
+      admin-backend:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: admin-backend:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+              ref: docs/openspec/changes/admin-backend
+        proposalHash: a5eeb0b3229bfcd8895113176e629b57d792193acaad7a4e7db6dcf69fb95044
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+          choice: approved
+          proposalHash: a5eeb0b3229bfcd8895113176e629b57d792193acaad7a4e7db6dcf69fb95044
+      - id: admin-backend:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/admin-backend/proposal.md
+              handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+              proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+                session＋Werkzeug 密碼哈希、admin/
+                blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal
+                機構範圍強制 403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+                draft/published/ended/cancelled、Jinja2+Tailwind
+                服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+                superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+                admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+                環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+                Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README
+                警示與 SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量
+                pytest 綠＋CI 不變。
+              requirementsEvidence:
+                ref: docs/openspec/changes/admin-backend
+              sourceEvidence:
+                ref: docs/openspec/changes/admin-backend
+        proposalHash: cf2fb60934936f01ced7d2f4bada3a2af3969f55eea8145372b85e7950cff23a
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-cf2fb60934936f01ced7d2f4bada3a2af3969f55eea8145372b85e7950cff23a-approved
+          choice: approved
+          proposalHash: cf2fb60934936f01ced7d2f4bada3a2af3969f55eea8145372b85e7950cff23a
+      - id: admin-backend:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.build.configure:
+              boundBranch: feature/admin-backend
+              buildMode: executing-plans
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+        proposalHash: 1f846e3894e29fe339b22eda4249dadff5aa13494d0b3f89745b1ac4de105534
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: 6537f387-cdbf-4e7b-9031-0baa6dbbb665
+          choice: approved
+          proposalHash: 1f846e3894e29fe339b22eda4249dadff5aa13494d0b3f89745b1ac4de105534
+      - id: admin-backend:17
+        stepId: full.archive.confirm
+        sequence: 17
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.archive.prepare:
+              summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+                塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+                origin=github.com/skyhub-works/dsal-service-booking.git，PR base
+                候選 main。尚未取得歸檔/push/PR 授權。
+              targetBranch: feature/admin-backend
+        proposalHash: 676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996-later
+          choice: later
+          proposalHash: 676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996
+      - id: admin-backend:18
+        stepId: full.archive.confirm
+        sequence: 18
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.archive.prepare:
+              summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+                塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+                origin=github.com/skyhub-works/dsal-service-booking.git，PR base
+                候選 main。尚未取得歸檔/push/PR 授權。
+              targetBranch: feature/admin-backend
+        proposalHash: 676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996-reverify
+          choice: reverify
+          proposalHash: 676a3b75866ee991c766a3b7c3a3d40b62d10df2ee3cfa0795defc7ab017a996
+      - id: admin-backend:22
+        stepId: full.archive.confirm
+        sequence: 22
+        status: resolved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                零回歸＋後台 42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+                塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式 pr（用戶已於
+                AskUserQuestion 確認）：推送 feature/admin-backend 到
+                origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標
+                main 的 PR，不直接改動 main。
+              targetBranch: feature/admin-backend
+        proposalHash: df2ba5e99cd5e3e7e81cdc4947040bc8fac5adaf2abc9321a240192b46003bb8
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-df2ba5e99cd5e3e7e81cdc4947040bc8fac5adaf2abc9321a240192b46003bb8-pr
+          choice: pr
+          proposalHash: df2ba5e99cd5e3e7e81cdc4947040bc8fac5adaf2abc9321a240192b46003bb8
+    evidenceWaits:
+      - id: admin-backend:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/admin-backend
+          contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+          submissionId: 602e673b-0c31-4873-adf2-2186187d0332
+      - id: admin-backend:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/openspec/changes/admin-backend/design.md
+          contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+          submissionId: b6479c4e-b04e-4ade-8ba9-26a8541559a0
+      - id: admin-backend:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+          contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+          submissionId: c6c2211e-3786-425e-9f01-e9fa1882f1a0
+      - id: admin-backend:15
+        stepId: full.verify.report.evidence
+        sequence: 15
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+          contentHash: c5b16757a5d40ee97de4bb559adc6e5f9947462d96bcfdeb55ed9b9afbd82dc8
+          submissionId: fb8afa06-0c90-4bf2-9782-cf590bf9dd01
+      - id: admin-backend:20
+        stepId: full.verify.report.evidence
+        sequence: 20
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+          contentHash: f664a678920023c096f1c72ce266679ffb65fb37a72fccd878c1b7ac2676a185
+          submissionId: 20f23ebc-3d5e-4069-ab8b-8b961ebfd0b9
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 38
+  sourceHash: 05bbae20af27de05c6f2469b4c07575dba792492b2dc7d6e664a2672f3013173
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+              ref: docs/openspec/changes/admin-backend
+      - contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+        ref: docs/openspec/changes/admin-backend
+      - contentHash: bff9ebb2eed30a3b6b1e80fb1bf96c3aa6c346992b6c6fe25796818c561d8f8b
+      - choice: approved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.design.handoff:
+              handoffContext: docs/openspec/changes/admin-backend/proposal.md
+              handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+              proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+                session＋Werkzeug 密碼哈希、admin/
+                blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal
+                機構範圍強制 403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+                draft/published/ended/cancelled、Jinja2+Tailwind
+                服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+                superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+                admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+                環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+                Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README
+                警示與 SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量
+                pytest 綠＋CI 不變。
+              requirementsEvidence:
+                ref: docs/openspec/changes/admin-backend
+              sourceEvidence:
+                ref: docs/openspec/changes/admin-backend
+      - handoffContext: docs/openspec/changes/admin-backend/proposal.md
+        handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+        proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+          session＋Werkzeug 密碼哈希、admin/
+          blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal 機構範圍強制
+          403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+          draft/published/ended/cancelled、Jinja2+Tailwind
+          服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+          superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+          admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+          環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+          Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README 警示與
+          SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量 pytest 綠＋CI
+          不變。
+        requirementsEvidence:
+          ref: docs/openspec/changes/admin-backend
+        sourceEvidence:
+          ref: docs/openspec/changes/admin-backend
+      - designDoc: docs/openspec/changes/admin-backend/design.md
+      - contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+        ref: docs/openspec/changes/admin-backend/design.md
+      - boundBranch: feature/admin-backend
+        buildMode: executing-plans
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: null
+        tddMode: tdd
+      - choice: approved
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.build.configure:
+              boundBranch: feature/admin-backend
+              buildMode: executing-plans
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: null
+              tddMode: tdd
+      - designEvidence:
+          contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+          ref: docs/openspec/changes/admin-backend/design.md
+        plan: docs/superpowers/plans/2026-12-29-admin-backend.md
+        planEvidence:
+          contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+          ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+      - contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+        ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+      - checks:
+          - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+              d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+            note: 43 passed（前台基線 4＋後台 39），exit 0；日誌
+              .superpowers/sdd/2026-12-29-admin-backend/task-5.2-tests.log；每任務
+              TDD RED→GREEN，提交鏈 0536f34..5edafed 共 12 commits
+            result: passed
+          - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+            note: 10/10 步通過：首頁管理後台入口→未登入重定向登錄頁→superadmin
+              登錄五欄列表（含賬號管理導航）→創建服務（草稿）→發布→前台可見→取消發布→前台隱藏→admin_job
+              僅見本機構且無賬號管理→刪除清理；截圖 evidence/admin_01_home.png ..
+              admin_10_cleanup.png（evidence/ 按既有約定 gitignore）
+            result: passed
+          - name: 前台零回歸核對（query_activities/get_activity 簽名與 SQL、既有 4 測試）
+            note: 既有 tests/test_app.py 4 測試未改且全綠；唯一前台模板改動為 detail.html 進度條除零保護（capacity=0
+              時顯示 0%，既有種子行為不變）與 index.html 導航新增 /admin 鏈接；Task 3.3 Ruling 已記錄於
+              ledger
+            result: passed
+        event: build-complete
+      - contentHash: c5b16757a5d40ee97de4bb559adc6e5f9947462d96bcfdeb55ed9b9afbd82dc8
+        ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - checks:
+          - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+              d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+              55bc14d）"
+            note: 46 passed in 25.27s（前台 4＋後台 42），exit 0；含 Verify 修復守衛測試
+              test_super_cannot_disable_super_account（RED→GREEN）與 2
+              個場景覆蓋補齊測試；Build 階段各任務日誌
+              .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+            result: passed
+          - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+            note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+              evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+              af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest 測試覆蓋
+            result: passed
+          - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+            note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+              自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於 ledger
+              與報告；審查包 review-0536f34..5edafed.diff
+            result: passed
+          - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+            note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+              個純測試，commit 55bc14d）；映射表見
+              docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+            result: passed
+          - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+            note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+              入口為 ledger Ruling 批准的最小改動
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - choice: reverify
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.archive.prepare:
+              summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+                塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+                origin=github.com/skyhub-works/dsal-service-booking.git，PR base
+                候選 main。尚未取得歸檔/push/PR 授權。
+              targetBranch: feature/admin-backend
+      - summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+          commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+          權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4 零回歸＋後台
+          42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+          docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+          移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+          產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+          塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+          origin=github.com/skyhub-works/dsal-service-booking.git，PR base 候選
+          main。尚未取得歸檔/push/PR 授權。
+        targetBranch: feature/admin-backend
+      - contentHash: f664a678920023c096f1c72ce266679ffb65fb37a72fccd878c1b7ac2676a185
+        ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - checks:
+          - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+              d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+              55bc14d）"
+            note: 復驗重跑（Archive 提案補目標後 reverify，代碼未變 HEAD 55bc14d）：46 passed in 25.13s（前台
+              4＋後台 42），exit 0；含 Verify 修復守衛測試
+              test_super_cannot_disable_super_account（RED→GREEN）與 2
+              個場景覆蓋補齊測試；Build 階段各任務日誌
+              .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+            result: passed
+          - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+            note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+              evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+              af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest 測試覆蓋；本輪復驗代碼未變（HEAD
+              55bc14d），證據沿用
+            result: passed
+          - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+            note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+              自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於 ledger
+              與報告；審查包 review-0536f34..5edafed.diff
+            result: passed
+          - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+            note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+              個純測試，commit 55bc14d）；映射表見
+              docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+            result: passed
+          - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+            note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+              入口為 ledger Ruling 批准的最小改動
+            result: passed
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - choice: pr
+        proposal:
+          input:
+            change: admin-backend
+            changeDir: docs/openspec/changes/admin-backend
+            workspaceBaseline:
+              ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+          outputs:
+            full.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                零回歸＋後台 42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+                塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式 pr（用戶已於
+                AskUserQuestion 確認）：推送 feature/admin-backend 到
+                origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標
+                main 的 PR，不直接改動 main。
+              targetBranch: feature/admin-backend
+      - prBaseBranch: main
+        remote: origin
+        summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+          commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+          權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4 零回歸＋後台
+          42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+          docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+          移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+          產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+          塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式 pr（用戶已於 AskUserQuestion
+          確認）：推送 feature/admin-backend 到
+          origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標 main 的
+          PR，不直接改動 main。
+        targetBranch: feature/admin-backend
+      - baseCommit: 55bc14dd11f25eaf1af836e1e4221f027079b4fe
+        deliveryAction: pr
+        deliveryPaths: []
+        prBaseBranch: main
+        remote: origin
+        remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+        targetBranch: feature/admin-backend
+        verifiedBranch: feature/admin-backend
+      - archiveDirectory: docs/openspec/changes/archive/2026-12-29-admin-backend
+      - sequence: 9
+        value:
+          boundBranch: feature/admin-backend
+          buildMode: executing-plans
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: null
+          tddMode: tdd
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.build.configure:
+                boundBranch: feature/admin-backend
+                buildMode: executing-plans
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: null
+                tddMode: tdd
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.design.handoff:
+                handoffContext: docs/openspec/changes/admin-backend/proposal.md
+                handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+                proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+                  session＋Werkzeug 密碼哈希、admin/
+                  blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal
+                  機構範圍強制 403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+                  draft/published/ended/cancelled、Jinja2+Tailwind
+                  服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+                  superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+                  admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+                  環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+                  Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README
+                  警示與 SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量
+                  pytest 綠＋CI 不變。
+                requirementsEvidence:
+                  ref: docs/openspec/changes/admin-backend
+                sourceEvidence:
+                  ref: docs/openspec/changes/admin-backend
+      - sequence: 7
+        value:
+          designDoc: docs/openspec/changes/admin-backend/design.md
+      - sequence: 8
+        value:
+          contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+          ref: docs/openspec/changes/admin-backend/design.md
+      - sequence: 5
+        value:
+          handoffContext: docs/openspec/changes/admin-backend/proposal.md
+          handoffHash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+          proposal: admin-backend 正式技術設計：沿用 Open 已批准 design.md 六項決策（Flask 簽名
+            session＋Werkzeug 密碼哈希、admin/
+            blueprint＋獨立模板前后台分離、login_required/super_required 裝飾器＋normal 機構範圍強制
+            403、init_db 幂等演進 admins 表＋activities.created_at、四狀態白名單
+            draft/published/ended/cancelled、Jinja2+Tailwind
+            服務端渲染），本輪深化實現級細節：每請求查庫校驗賬號啟用（停用即時失效）、登錄通用錯誤防枚舉、種子賬號
+            superadmin＋admin_job/admin_train/admin_tour/admin_community（默認密碼
+            admin123，README 警示）、created_at 以遷移時刻回填、SECRET_KEY
+            環境變量、publish/unpublish 流轉校驗、4 個新測試文件＋既有 4 測試回歸。無 Spec
+            Patch、無範圍變化、零新依賴。風險：演示密碼/缺省 secret key/無 CSRF token，均以 README 警示與
+            SameSite=Lax 緩解（demo 接受）。測試策略：tmp 庫 fixture＋角色登錄 helper，全量 pytest
+            綠＋CI 不變。
+          requirementsEvidence:
+            ref: docs/openspec/changes/admin-backend
+          sourceEvidence:
+            ref: docs/openspec/changes/admin-backend
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+                ref: docs/openspec/changes/admin-backend
+      - sequence: 2
+        value:
+          contentHash: dc5df8b3630a91ea36278a17dbd0b61610a375ed10ee0366eaa7e727c951cd82
+          ref: docs/openspec/changes/admin-backend
+      - sequence: 4
+        value:
+          contentHash: bff9ebb2eed30a3b6b1e80fb1bf96c3aa6c346992b6c6fe25796818c561d8f8b
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: a37cd1fe910db3d994688e742dcfd782cfa2423d6f3309b2aca1ab6952c3776e
+            ref: docs/openspec/changes/admin-backend/design.md
+          plan: docs/superpowers/plans/2026-12-29-admin-backend.md
+          planEvidence:
+            contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+            ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+      - sequence: 12
+        value:
+          contentHash: d3a163df79a1d4c06ed7295b12e6b86ad990e029ee76ad817237498ff33c163b
+          ref: docs/superpowers/plans/2026-12-29-admin-backend.md
+      - sequence: 13
+        value:
+          checks:
+            - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking）"
+              note: 43 passed（前台基線 4＋後台 39），exit 0；日誌
+                .superpowers/sdd/2026-12-29-admin-backend/task-5.2-tests.log；每任務
+                TDD RED→GREEN，提交鏈 0536f34..5edafed 共 12 commits
+              result: passed
+            - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+              note: 10/10 步通過：首頁管理後台入口→未登入重定向登錄頁→superadmin
+                登錄五欄列表（含賬號管理導航）→創建服務（草稿）→發布→前台可見→取消發布→前台隱藏→admin_job
+                僅見本機構且無賬號管理→刪除清理；截圖 evidence/admin_01_home.png ..
+                admin_10_cleanup.png（evidence/ 按既有約定 gitignore）
+              result: passed
+            - name: 前台零回歸核對（query_activities/get_activity 簽名與 SQL、既有 4 測試）
+              note: 既有 tests/test_app.py 4 測試未改且全綠；唯一前台模板改動為 detail.html 進度條除零保護（capacity=0
+                時顯示 0%，既有種子行為不變）與 index.html 導航新增 /admin 鏈接；Task 3.3 Ruling 已記錄於
+                ledger
+              result: passed
+          event: build-complete
+      - sequence: 15
+        value:
+          contentHash: c5b16757a5d40ee97de4bb559adc6e5f9947462d96bcfdeb55ed9b9afbd82dc8
+          ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - sequence: 14
+        value:
+          checks:
+            - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+                55bc14d）"
+              note: 46 passed in 25.27s（前台 4＋後台 42），exit 0；含 Verify 修復守衛測試
+                test_super_cannot_disable_super_account（RED→GREEN）與 2
+                個場景覆蓋補齊測試；Build 階段各任務日誌
+                .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+              result: passed
+            - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+              note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+                evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+                af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest 測試覆蓋
+              result: passed
+            - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+              note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+                自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於 ledger
+                與報告；審查包 review-0536f34..5edafed.diff
+              result: passed
+            - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+              note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+                個純測試，commit 55bc14d）；映射表見
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+              result: passed
+            - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+              note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+                入口為 ledger Ruling 批准的最小改動
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - sequence: 18
+        value:
+          choice: reverify
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.archive.prepare:
+                summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                  commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                  權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                  零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                  docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                  移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                  產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet
+                  項目配置（.gitignore 塊、.comet/config.yaml、AGENTS.md、.qoder
+                  技能）。remote
+                  origin=github.com/skyhub-works/dsal-service-booking.git，PR
+                  base 候選 main。尚未取得歸檔/push/PR 授權。
+                targetBranch: feature/admin-backend
+      - sequence: 16
+        value:
+          summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+            commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+            權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+            零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+            docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+            移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+            產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+            塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。remote
+            origin=github.com/skyhub-works/dsal-service-booking.git，PR base 候選
+            main。尚未取得歸檔/push/PR 授權。
+          targetBranch: feature/admin-backend
+      - sequence: 20
+        value:
+          contentHash: f664a678920023c096f1c72ce266679ffb65fb37a72fccd878c1b7ac2676a185
+          ref: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - sequence: 19
+        value:
+          checks:
+            - name: "全量測試 .\\.venv\\Scripts\\python.exe -m pytest -q（cwd:
+                d:\\my_code\\Qoder\\Lesson_demo\\dsal-service-booking，HEAD
+                55bc14d）"
+              note: 復驗重跑（Archive 提案補目標後 reverify，代碼未變 HEAD 55bc14d）：46 passed in 25.13s（前台
+                4＋後台 42），exit 0；含 Verify 修復守衛測試
+                test_super_cannot_disable_super_account（RED→GREEN）與 2
+                個場景覆蓋補齊測試；Build 階段各任務日誌
+                .superpowers/sdd/2026-12-29-admin-backend/task-*-tests.log
+              result: passed
+            - name: 瀏覽器主鏈路集成驗證（http://127.0.0.1:5001，Browser 子代理）
+              note: 10/10 步通過（superadmin 登錄→創建草稿→發布→前台可見→取消發布→前台隱藏→normal 僅本機構且無賬號管理→刪除清理）；截圖
+                evidence/admin_01_home.png .. admin_10_cleanup.png；其後 commits
+                af7c32d/55bc14d 僅觸及賬號停用守衛與測試，不影響主鏈路，守衛由新 pytest
+                測試覆蓋；本輪復驗代碼未變（HEAD 55bc14d），證據沿用
+              result: passed
+            - name: 獨立最終集成審查（CodeReview 子代理，整分支 0536f34..5edafed，review_mode=standard）
+              note: 0 Critical／1 Important／2 Minor；Review Focus 5 項全部通過；Important（super
+                自我停用鎖死）已修復 af7c32d 並復驗（suite 44/44，後 46/46）；2 Minor 延遲記錄於 ledger
+                與報告；審查包 review-0536f34..5edafed.diff
+              result: passed
+            - name: 規格一致性驗證（15 ADDED 需求／29 場景→實現→測試映射）
+              note: 15/15 需求有實現與測試；29/29 場景覆蓋（Verify 補齊未登入 POST 管理操作、normal GET 他機構編輯頁 2
+                個純測試，commit 55bc14d）；映射表見
+                docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+              result: passed
+            - name: 前台零回歸核對（既有 4 測試＋query_activities/get_activity 簽名與 SQL）
+              note: tests/test_app.py 未改且綠；前台查詢簽名與 SQL 未動；detail.html 除零保護與 index.html /admin
+                入口為 ledger Ruling 批准的最小改動
+              result: passed
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-29-admin-backend-verify.md
+      - sequence: 22
+        value:
+          choice: pr
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.archive.prepare:
+                prBaseBranch: main
+                remote: origin
+                summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                  commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                  權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                  零回歸＋後台 42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                  docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                  移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                  產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet
+                  項目配置（.gitignore 塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式
+                  pr（用戶已於 AskUserQuestion 確認）：推送 feature/admin-backend 到
+                  origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標
+                  main 的 PR，不直接改動 main。
+                targetBranch: feature/admin-backend
+      - sequence: 21
+        value:
+          prBaseBranch: main
+          remote: origin
+          summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+            commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+            權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+            零回歸＋後台 42，復驗重跑），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+            docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+            移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+            產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet 項目配置（.gitignore
+            塊、.comet/config.yaml、AGENTS.md、.qoder 技能）。交付方式 pr（用戶已於
+            AskUserQuestion 確認）：推送 feature/admin-backend 到
+            origin（github.com/skyhub-works/dsal-service-booking.git）並創建目標 main 的
+            PR，不直接改動 main。
+          targetBranch: feature/admin-backend
+      - sequence: 23
+        value:
+          baseCommit: 55bc14dd11f25eaf1af836e1e4221f027079b4fe
+          deliveryAction: pr
+          deliveryPaths: []
+          prBaseBranch: main
+          remote: origin
+          remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+          targetBranch: feature/admin-backend
+          verifiedBranch: feature/admin-backend
+      - sequence: 24
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-29-admin-backend
+      - sequence: 17
+        value:
+          choice: later
+          proposal:
+            input:
+              change: admin-backend
+              changeDir: docs/openspec/changes/admin-backend
+              workspaceBaseline:
+                ref: 973ecfbf-e277-410f-acd2-d1e4e341e0ae
+            outputs:
+              full.archive.prepare:
+                summary: admin-backend full change：feature/admin-backend 提交鏈 0536f34..55bc14d（14
+                  commits）完成後台管理系統（管理員登錄/身份驗證、服務創建/編輯/刪除/發布/取消發布/設狀態、五欄列表、super/normal
+                  權限與賬號管理、前後台 blueprint 分離、README/架構文檔），全量 pytest 46 passed（前台 4
+                  零回歸＋後台 42），瀏覽器驗收 10/10，獨立審查 0C/1I 已修復/2M 延遲。Verify 報告
+                  docs/superpowers/reports/2026-12-29-admin-backend-verify.md，verifyResult=pass。歸檔影響：docs/openspec/changes/admin-backend
+                  移入歸檔目錄並同步主 spec；唯一歸檔提交包含本 change 的 OpenSpec
+                  產物＋walkthrough.html＋docs/superpowers 計劃/報告＋Comet
+                  項目配置（.gitignore 塊、.comet/config.yaml、AGENTS.md、.qoder
+                  技能）。remote
+                  origin=github.com/skyhub-works/dsal-service-booking.git，PR
+                  base 候選 main。尚未取得歸檔/push/PR 授權。
+                targetBranch: feature/admin-backend
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 33
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 34
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 35
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 16
+        left: 38
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 41
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 36
+        height: 5
+      - key: full.verify.run
+        value: 18
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 17
+        left: null
+        right: 44
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 45
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 46
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 20
+        left: 49
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 50
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 51
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 52
+        right: 47
+        height: 5
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: 54
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 39
+        right: 27
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 55
+        right: 56
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 57
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 58
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 22
+        left: 60
+        right: 61
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 62
+        right: 56
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 63
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 64
+        right: 47
+        height: 5
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 66
+        right: 67
+        height: 2
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 69
+        right: 70
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 72
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 71
+        right: 73
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 68
+        right: 74
+        height: 4
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 76
+        right: 77
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 66
+        right: 78
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 79
+        right: 74
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 66
+        right: 81
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: 77
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: 82
+        right: 83
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 84
+        right: 74
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 36
+        left: null
+        right: 87
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 86
+        right: 88
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 71
+        right: 89
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 84
+        right: 90
+        height: 5
+      - key: full.archive.confirm
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 39
+        left: 92
+        right: 93
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 94
+        right: 81
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: 95
+        right: 83
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 96
+        right: 90
+        height: 5
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: null
+        right: 98
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 86
+        right: 99
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 71
+        right: 100
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 96
+        right: 101
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 43
+        left: 103
+        right: 93
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 104
+        right: 81
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: 105
+        right: 83
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 106
+        right: 101
+        height: 5
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: 108
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 93
+        right: 81
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 109
+        right: 110
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: 111
+        right: 83
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 112
+        right: 101
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 45
+        left: 114
+        right: 115
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 116
+        right: 110
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: 117
+        right: 83
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 118
+        right: 101
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: 120
+        right: 121
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 123
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 120
+        right: 124
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 126
+        right: 127
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 128
+        right: 124
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 130
+        right: 131
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: 132
+        right: 127
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 133
+        right: 124
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: 135
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 138
+        right: 139
+        height: 2
+      - key: full.open
+        value: 29
+        left: 137
+        right: 140
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 143
+        right: 144
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 142
+        right: 145
+        height: 3
+      - key: full.open
+        value: 29
+        left: 146
+        right: 140
+        height: 4
+      - key: full.archive.prepare
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: 148
+        right: 149
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: 151
+        height: 2
+      - key: full.build.execute
+        value: 35
+        left: 150
+        right: 152
+        height: 3
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 36
+        left: 154
+        right: 155
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 138
+        right: 156
+        height: 3
+      - key: full.open
+        value: 29
+        left: 145
+        right: 157
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 153
+        right: 158
+        height: 5
+      - key: full.archive.confirm
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 39
+        left: 160
+        right: null
+        height: 2
+      - key: full.build.configure
+        value: 23
+        left: 161
+        right: 149
+        height: 3
+      - key: full.build.execute
+        value: 35
+        left: 162
+        right: 152
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 163
+        right: 158
+        height: 5
+      - key: full.archive.confirm
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 43
+        left: 165
+        right: null
+        height: 2
+      - key: full.build.configure
+        value: 23
+        left: 166
+        right: 149
+        height: 3
+      - key: full.build.execute
+        value: 35
+        left: 167
+        right: 152
+        height: 4
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: 154
+        right: 169
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 138
+        right: 170
+        height: 3
+      - key: full.open
+        value: 29
+        left: 145
+        right: 171
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 168
+        right: 172
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 175
+        right: 176
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 178
+        right: 179
+        height: 2
+      - key: full.open
+        value: 29
+        left: 177
+        right: 180
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 182
+        right: 183
+        height: 2
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 185
+        right: 186
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 184
+        right: 187
+        height: 3
+      - key: full.open
+        value: 29
+        left: 188
+        right: 180
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: 190
+        right: 191
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 182
+        right: 192
+        height: 3
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 194
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 178
+        right: 195
+        height: 3
+      - key: full.open
+        value: 29
+        left: 187
+        right: 196
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 193
+        right: 197
+        height: 5
+      - key: full.archive.confirm
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 39
+        left: 199
+        right: 200
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 201
+        right: 192
+        height: 3
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 36
+        left: 203
+        right: 204
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 178
+        right: 205
+        height: 3
+      - key: full.open
+        value: 29
+        left: 187
+        right: 206
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 202
+        right: 207
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 37
+      - 43
+      - 48
+      - 53
+      - 59
+      - 65
+      - 75
+      - 80
+      - 85
+      - 91
+      - 97
+      - 102
+      - 107
+      - 113
+      - 119
+      - 122
+      - 125
+      - 129
+      - 134
+      - 136
+      - 141
+      - 147
+      - 159
+      - 164
+      - 173
+      - 174
+      - 181
+      - 189
+      - 198
+      - 208
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actionContexts
+          - admin-backend:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - admin-backend:11
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - admin-backend:13
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - admin-backend:14
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - admin-backend:16
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - admin-backend:19
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - admin-backend:21
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - admin-backend:23
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - admin-backend:24
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - admin-backend:25
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - admin-backend:4
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - admin-backend:5
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - admin-backend:7
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - admin-backend:9
+          - results
+        map: 26
+      - path:
+          - outputs
+        map: 22
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 27
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 28
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 29
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 30
+      - path:
+          - waits
+          - "4"
+          - results
+        map: 31
+      - path:
+          - waits
+          - "5"
+          - results
+        map: 32
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 33
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 34
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 35
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 36
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 37
+  storageHash: dd794f0cf623a0dc47f213b6a8918bba329886cbdb9483a383ec259ea4106fd8
+direct_override: false
+handoff_context: docs/openspec/changes/archive/2026-12-29-admin-backend/proposal.md
+handoff_hash: 6c79e52261a57c41f9ef06c98c4d268ac6b9139b98c4c2b47c20702ca0fc37c6
+classic_profile: null
+classic_migration: null
+check_epoch: 8

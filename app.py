@@ -1,8 +1,13 @@
+import os
+
 from flask import Flask, render_template, request, abort
 
+import admin
 import models
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
+app.register_blueprint(admin.bp)
 models.init_db()
 
 

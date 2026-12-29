@@ -1,6 +1,8 @@
 import os
 import sqlite3
 
+from werkzeug.security import generate_password_hash
+
 # 域映射：activities 表＝公共服務/培訓/活動項目（脫敏示例）；school 欄＝服務機構
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.db")
 
@@ -50,6 +52,15 @@ SEED = [
 COLS = ("school,title,date,category,location,desc,status,image,organizer,contact,"
         "capacity,registered,fee,deadline,tags,agenda,longdesc")
 
+# 后台种子账号：(username, password, role, school)；默认密码仅供演示
+ADMIN_SEED = [
+    ("superadmin", "admin123", "super", None),
+    ("admin_job", "admin123", "normal", SCHOOLS[0]),
+    ("admin_train", "admin123", "normal", SCHOOLS[1]),
+    ("admin_tour", "admin123", "normal", SCHOOLS[2]),
+    ("admin_community", "admin123", "normal", SCHOOLS[3]),
+]
+
 
 def _conn():
     return sqlite3.connect(DB)
@@ -64,8 +75,25 @@ def init_db():
             "contact TEXT, capacity INTEGER, registered INTEGER, fee TEXT, deadline TEXT, "
             "tags TEXT, agenda TEXT, longdesc TEXT)"
         )
+        # 幂等演进：旧库补 created_at 栏并回填既有行
+        cols = [r[1] for r in c.execute("PRAGMA table_info(activities)")]
+        if "created_at" not in cols:
+            c.execute("ALTER TABLE activities ADD COLUMN created_at TEXT")
+        c.execute("UPDATE activities SET created_at=datetime('now') WHERE created_at IS NULL")
         if c.execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 0:
             c.executemany(f"INSERT INTO activities ({COLS}) VALUES ({','.join('?'*17)})", SEED)
+            c.execute("UPDATE activities SET created_at=datetime('now') WHERE created_at IS NULL")
+        c.execute(
+            "CREATE TABLE IF NOT EXISTS admins ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT, "
+            "role TEXT, school TEXT, is_active INTEGER DEFAULT 1, created_at TEXT)"
+        )
+        if c.execute("SELECT COUNT(*) FROM admins").fetchone()[0] == 0:
+            c.executemany(
+                "INSERT INTO admins (username, password_hash, role, school, created_at) "
+                "VALUES (?, ?, ?, ?, datetime('now'))",
+                [(u, generate_password_hash(p), r, s) for u, p, r, s in ADMIN_SEED],
+            )
 
 
 def query_activities(q=None, school=None, category=None):
@@ -93,3 +121,116 @@ def get_activity(aid):
             "capacity,registered,fee,deadline,tags,agenda,longdesc "
             "FROM activities WHERE id=? AND status='published'", (aid,)
         ).fetchone()
+
+
+ADMIN_COLS = "id,username,password_hash,role,school,is_active"
+
+
+def get_admin_by_username(username):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT {ADMIN_COLS} FROM admins WHERE username=?", (username,)
+        ).fetchone()
+
+
+def get_admin(aid):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT {ADMIN_COLS} FROM admins WHERE id=?", (aid,)
+        ).fetchone()
+
+
+# 状态白名单；前台仅展示 published
+STATUSES = ("draft", "published", "ended", "cancelled")
+
+# 可由表单写入的内容栏（status/registered 由系统控制）
+_CONTENT_COLS = tuple(c for c in COLS.split(",") if c not in ("status", "registered"))
+
+
+def list_admins():
+    with _conn() as c:
+        return c.execute(
+            "SELECT id,username,role,school,is_active,created_at FROM admins ORDER BY id"
+        ).fetchall()
+
+
+def create_admin(username, password, role, school):
+    try:
+        with _conn() as c:
+            cur = c.execute(
+                "INSERT INTO admins (username,password_hash,role,school,created_at) "
+                "VALUES (?,?,?,?,datetime('now'))",
+                (username, generate_password_hash(password), role, school),
+            )
+            return cur.lastrowid
+    except sqlite3.IntegrityError:
+        raise ValueError(f"用戶名已存在：{username}")
+
+
+def update_admin(aid, school=None, is_active=None):
+    sets, args = [], []
+    if school is not None:
+        sets.append("school=?")
+        args.append(school)
+    if is_active is not None:
+        sets.append("is_active=?")
+        args.append(is_active)
+    if not sets:
+        return False
+    args.append(aid)
+    with _conn() as c:
+        cur = c.execute(f"UPDATE admins SET {','.join(sets)} WHERE id=?", args)
+        return cur.rowcount > 0
+
+
+def list_activities_admin(school=None):
+    sql = "SELECT id,title,school,date,status,created_at FROM activities"
+    args = []
+    if school:
+        sql += " WHERE school=?"
+        args.append(school)
+    sql += " ORDER BY created_at DESC, id DESC"
+    with _conn() as c:
+        return c.execute(sql, args).fetchall()
+
+
+def get_activity_admin(aid):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT id,{COLS},created_at FROM activities WHERE id=?", (aid,)
+        ).fetchone()
+
+
+def create_activity(data):
+    cols = [c for c in _CONTENT_COLS if c in data]
+    values = [data[c] for c in cols]
+    sql = (f"INSERT INTO activities ({','.join(cols)},status,registered,created_at) "
+           f"VALUES ({','.join('?' * len(cols))},'draft',0,datetime('now'))")
+    with _conn() as c:
+        return c.execute(sql, values).lastrowid
+
+
+def update_activity(aid, data):
+    cols = [c for c in _CONTENT_COLS if c in data]
+    if not cols:
+        return False
+    args = [data[c] for c in cols] + [aid]
+    with _conn() as c:
+        cur = c.execute(
+            f"UPDATE activities SET {','.join(c + '=?' for c in cols)} WHERE id=?", args
+        )
+        return cur.rowcount > 0
+
+
+def delete_activity(aid):
+    with _conn() as c:
+        return c.execute("DELETE FROM activities WHERE id=?", (aid,)).rowcount > 0
+
+
+def set_activity_status(aid, status):
+    if status not in STATUSES:
+        raise ValueError(f"非法狀態：{status}")
+    with _conn() as c:
+        return c.execute(
+            "UPDATE activities SET status=? WHERE id=?", (status, aid)
+        ).rowcount > 0

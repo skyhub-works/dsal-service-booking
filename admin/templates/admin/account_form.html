@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ '編輯賬號' if account else '新建賬號' }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-lg shadow p-6">
+  <h1 class="text-xl font-bold mb-4">{{ '編輯賬號' if account else '新建賬號' }}</h1>
+  <form method="post" action="{{ action }}" class="space-y-4">
+    {% if account %}
+    <div>
+      <label class="block text-sm mb-1">用戶名</label>
+      <input value="{{ account[1] }}" disabled class="w-full border rounded px-3 py-2 bg-slate-100">
+    </div>
+    {% else %}
+    <div>
+      <label class="block text-sm mb-1">用戶名 *</label>
+      <input name="username" required class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">密碼 *</label>
+      <input name="password" type="password" required class="w-full border rounded px-3 py-2">
+    </div>
+    {% endif %}
+    {% if not account or account[3] != 'super' %}
+    <div>
+      <label class="block text-sm mb-1">負責機構 *</label>
+      <select name="school" class="w-full border rounded px-3 py-2">
+        {% for s in schools %}
+        <option value="{{ s }}" {% if account and account[4] == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    {% if account %}
+    <div>
+      <label class="block text-sm mb-1">狀態</label>
+      <select name="is_active" class="w-full border rounded px-3 py-2">
+        <option value="1" {% if account[5] %}selected{% endif %}>啟用</option>
+        <option value="0" {% if not account[5] %}selected{% endif %}>停用</option>
+      </select>
+      <p class="text-xs text-slate-500 mt-1">停用後該賬號無法登錄，既有登入立即失效。</p>
+    </div>
+    {% endif %}
+    <div class="flex gap-3">
+      <button class="bg-slate-900 text-white rounded px-6 py-2">保存</button>
+      <a href="{{ url_for('admin.accounts') }}" class="rounded px-6 py-2 border">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

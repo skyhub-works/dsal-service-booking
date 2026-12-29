@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}賬號管理{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-xl font-bold">賬號管理</h1>
+  <a href="{{ url_for('admin.account_new') }}" class="bg-slate-900 text-white rounded px-4 py-2 text-sm">新建賬號</a>
+</div>
+<div class="bg-white rounded-lg shadow overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-slate-600 text-left">
+      <tr>
+        <th class="px-4 py-3">用戶名</th>
+        <th class="px-4 py-3">角色</th>
+        <th class="px-4 py-3">負責機構</th>
+        <th class="px-4 py-3">狀態</th>
+        <th class="px-4 py-3">創建時間</th>
+        <th class="px-4 py-3">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in admins %}
+      <tr class="border-t border-slate-100">
+        <td class="px-4 py-3 font-medium">{{ a[1] }}</td>
+        <td class="px-4 py-3">{{ '超級管理員' if a[2] == 'super' else '機構管理員' }}</td>
+        <td class="px-4 py-3">{{ a[3] or '全部機構' }}</td>
+        <td class="px-4 py-3">
+          {% if a[4] %}
+          <span class="inline-block rounded-full px-2 py-0.5 text-xs bg-green-100 text-green-700">啟用</span>
+          {% else %}
+          <span class="inline-block rounded-full px-2 py-0.5 text-xs bg-red-100 text-red-700">停用</span>
+          {% endif %}
+        </td>
+        <td class="px-4 py-3 text-slate-500">{{ a[5] }}</td>
+        <td class="px-4 py-3">
+          <a href="{{ url_for('admin.account_edit', aid=a[0]) }}" class="text-indigo-600 hover:underline">編輯</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
