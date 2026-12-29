@@ -12,3 +12,13 @@ def test_init_db_idempotent():
     models.init_db()
     models.init_db()  # 不拋錯
     assert models._conn().execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 9
+
+
+def test_admins_seeded_with_hash():
+    admins = models._conn().execute("SELECT username, password_hash, role, school FROM admins").fetchall()
+    assert len(admins) == 5
+    names = {a[0] for a in admins}
+    assert names == {"superadmin", "admin_job", "admin_train", "admin_tour", "admin_community"}
+    assert all(a[1] != "admin123" and a[1].startswith(("pbkdf2:", "scrypt:")) for a in admins)
+    super_row = models.get_admin_by_username("superadmin")
+    assert super_row[3] == "super"

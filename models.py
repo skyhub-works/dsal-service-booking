@@ -1,6 +1,8 @@
 import os
 import sqlite3
 
+from werkzeug.security import generate_password_hash
+
 # 域映射：activities 表＝公共服務/培訓/活動項目（脫敏示例）；school 欄＝服務機構
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.db")
 
@@ -50,6 +52,15 @@ SEED = [
 COLS = ("school,title,date,category,location,desc,status,image,organizer,contact,"
         "capacity,registered,fee,deadline,tags,agenda,longdesc")
 
+# 后台种子账号：(username, password, role, school)；默认密码仅供演示
+ADMIN_SEED = [
+    ("superadmin", "admin123", "super", None),
+    ("admin_job", "admin123", "normal", SCHOOLS[0]),
+    ("admin_train", "admin123", "normal", SCHOOLS[1]),
+    ("admin_tour", "admin123", "normal", SCHOOLS[2]),
+    ("admin_community", "admin123", "normal", SCHOOLS[3]),
+]
+
 
 def _conn():
     return sqlite3.connect(DB)
@@ -72,6 +83,17 @@ def init_db():
         if c.execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 0:
             c.executemany(f"INSERT INTO activities ({COLS}) VALUES ({','.join('?'*17)})", SEED)
             c.execute("UPDATE activities SET created_at=datetime('now') WHERE created_at IS NULL")
+        c.execute(
+            "CREATE TABLE IF NOT EXISTS admins ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT, "
+            "role TEXT, school TEXT, is_active INTEGER DEFAULT 1, created_at TEXT)"
+        )
+        if c.execute("SELECT COUNT(*) FROM admins").fetchone()[0] == 0:
+            c.executemany(
+                "INSERT INTO admins (username, password_hash, role, school, created_at) "
+                "VALUES (?, ?, ?, ?, datetime('now'))",
+                [(u, generate_password_hash(p), r, s) for u, p, r, s in ADMIN_SEED],
+            )
 
 
 def query_activities(q=None, school=None, category=None):
@@ -98,4 +120,21 @@ def get_activity(aid):
             "SELECT id,school,title,date,category,location,desc,status,image,organizer,contact,"
             "capacity,registered,fee,deadline,tags,agenda,longdesc "
             "FROM activities WHERE id=? AND status='published'", (aid,)
+        ).fetchone()
+
+
+ADMIN_COLS = "id,username,password_hash,role,school,is_active"
+
+
+def get_admin_by_username(username):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT {ADMIN_COLS} FROM admins WHERE username=?", (username,)
+        ).fetchone()
+
+
+def get_admin(aid):
+    with _conn() as c:
+        return c.execute(
+            f"SELECT {ADMIN_COLS} FROM admins WHERE id=?", (aid,)
         ).fetchone()
