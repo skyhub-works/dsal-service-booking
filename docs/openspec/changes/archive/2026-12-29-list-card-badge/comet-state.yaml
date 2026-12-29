@@ -1,0 +1,1388 @@
+# comet-execution: managed-run
+change_id: 17e25dac-7167-4e58-a34a-1f65e698eb8a
+workflow: tweak
+language: zh-CN
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: 9440cae9c11d839273e435b522b444e3b90ab5f7
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+branch_status: pending
+created_at: 2026-12-29
+verified_at: 2026-12-29
+archive_confirmation: confirmed
+archived: true
+bound_branch: tweak/list-card-badge
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 84f328c84c4957297777a3aba2b8d69b0a7bd423ad20c10cad6ceab6bb2cd9ff
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: list-card-badge
+    revision: 1
+    workflow:
+      id: comet-classic-tweak
+      version: "2"
+      hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    definitionHashes:
+      '["comet-classic-tweak","2"]': 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+    initialStateHash: bbae7fcad3c51d106609aba24924aa894f95f2d94c1df11b7c2cf5e2b56df720
+    input:
+      change: list-card-badge
+      changeDir: docs/openspec/changes/list-card-badge
+      workspaceBaseline:
+        ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: 9440cae9c11d839273e435b522b444e3b90ab5f7
+      boundBranch: tweak/list-card-badge
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-29
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: zh-CN
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+      verifiedAt: 2026-12-29
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: tweak
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-7cb312847c654b025f607f03f443a466a9a4ef56af270be25eea77a141a408f4
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:1
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs: {}
+        inputHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+        outcome:
+          actionId: list-card-badge:1
+          attempt: 1
+          claimToken: portable-7cb312847c654b025f607f03f443a466a9a4ef56af270be25eea77a141a408f4
+          inputHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+          outcomeId: e82e4ff3-a5ba-468c-b157-c0d5bc24ce74
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/list-card-badge
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 93cadf4487dfb696b6f866bbbaa98f0538aef455c2e33f1d76b82906755529c8
+            outcomeId: e82e4ff3-a5ba-468c-b157-c0d5bc24ce74
+        reconciliations: []
+        ref: comet-tweak
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: qoder-main-d2103768
+          token: portable-962b60592e3c1ade9ace78bde4921f731c1c67caf05773849544006479b3f0f4
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:3
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+        inputHash: 5a1b211fe7415032c4fa0e50e1474c64b053177dcca7899b4a774f4dd9f3728f
+        outcome:
+          actionId: list-card-badge:3
+          attempt: 1
+          claimToken: portable-962b60592e3c1ade9ace78bde4921f731c1c67caf05773849544006479b3f0f4
+          inputHash: 5a1b211fe7415032c4fa0e50e1474c64b053177dcca7899b4a774f4dd9f3728f
+          outcomeId: 0618ba01-f4d6-4a1f-ab16-4712d7e3913e
+          output:
+            checks:
+              - name: 展示斷言 TDD RED→GREEN
+                note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                  5 passed in 1.89s（red-run.log）
+                result: passed
+              - name: 全量 pytest
+                note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                result: passed
+              - name: Browser 復驗
+                note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                  evidence/badge_01..04b.png
+                result: passed
+              - name: 獨立集成審查
+                note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                result: not-run
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 95d218a420c26e31300b956d54444473fc83c6c5682eca23013c31ef74db9a4a
+            outcomeId: 0618ba01-f4d6-4a1f-ab16-4712d7e3913e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-58596446487fa6df47fefdb60528c89cf2cb0550fec2346eca58939f023279ac
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:4
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+        inputHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+        outcome:
+          actionId: list-card-badge:4
+          attempt: 1
+          claimToken: portable-58596446487fa6df47fefdb60528c89cf2cb0550fec2346eca58939f023279ac
+          inputHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+          outcomeId: 1f4aa017-393f-4330-a0d2-99b24d312625
+          output:
+            checks:
+              - name: 全量 pytest 新鮮重跑
+                note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                result: passed
+              - name: 展示斷言 TDD RED→GREEN
+                note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                result: passed
+              - name: Browser 復驗
+                note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                result: passed
+              - name: Delta spec 一致性
+                note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                result: passed
+              - name: 獨立集成審查
+                note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 555b3a5b9bc2593f6e242b0d7f833bff918dbe2531d2831bd0b5affebfff54fb
+            outcomeId: 1f4aa017-393f-4330-a0d2-99b24d312625
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-2c9ddefa3c26cef70316e958134e4dd2cd9667a51f33f2e97ce6f14d0998bbd3
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:6
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.build.execute:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+            tweak.verify.report.evidence:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+            tweak.verify.run:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        inputHash: 9024215cae4bfdfba8f3bc6caf0d80ce790c461440ab184ef844849010b7b34c
+        outcome:
+          actionId: list-card-badge:6
+          attempt: 1
+          claimToken: portable-2c9ddefa3c26cef70316e958134e4dd2cd9667a51f33f2e97ce6f14d0998bbd3
+          inputHash: 9024215cae4bfdfba8f3bc6caf0d80ce790c461440ab184ef844849010b7b34c
+          outcomeId: 6f54c6a8-8d57-47a2-8759-dbd9e7fdce6f
+          output:
+            prBaseBranch: main
+            remote: origin
+            summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+              verify pass light, impl commit 67ee3cb Closes #3, 3 files +62/-2),
+              push branch tweak/list-card-badge to origin and create PR base
+              main; stop after PR, merge by user manually"
+            targetBranch: tweak/list-card-badge
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8cc69be0746f0fad6fdb823682f29764049e15dabd89a3fa56f4057a1ba17977
+            outcomeId: 6f54c6a8-8d57-47a2-8759-dbd9e7fdce6f
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-3e439e45d66b502086fd3f6146e040694a084893f0a63d091cb6bf05bcfe0e7c
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:8
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+            tweak.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+            tweak.build.execute:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+            tweak.verify.report.evidence:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+            tweak.verify.run:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        inputHash: 93843d9db8575ea93c52948e2c7b26e19fb0c78f7ec5e34503db59a23716b7dd
+        outcome:
+          actionId: list-card-badge:8
+          attempt: 1
+          claimToken: portable-3e439e45d66b502086fd3f6146e040694a084893f0a63d091cb6bf05bcfe0e7c
+          inputHash: 93843d9db8575ea93c52948e2c7b26e19fb0c78f7ec5e34503db59a23716b7dd
+          outcomeId: 715fcde7-cb3c-4f23-8d0a-5c612c7393f5
+          output:
+            baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+            deliveryAction: pr
+            deliveryPaths: []
+            prBaseBranch: main
+            remote: origin
+            remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+            targetBranch: tweak/list-card-badge
+            verifiedBranch: tweak/list-card-badge
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: f0c44ba8cc01ea7397e0112fcd6c5f36c49a8a7a415c302d60e27c3831d35008
+            outcomeId: 715fcde7-cb3c-4f23-8d0a-5c612c7393f5
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-74f248978f2d296c1962752f162311eac934453307c9663136f662c8eefc5592
+        executionOrigin:
+          workflow:
+            hash: 518d3e8e12eb39899775cb7d2ddcc7ddeba10cb1f1d43cff7b03f2ca61a70c65
+            id: comet-classic-tweak
+            version: "2"
+        id: list-card-badge:9
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+            tweak.archive.preflight:
+              baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: tweak/list-card-badge
+              verifiedBranch: tweak/list-card-badge
+            tweak.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+            tweak.build.execute:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+            tweak.verify.report.evidence:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+            tweak.verify.run:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        inputHash: 0cbf0d6c37f7399eb7c9d6189cd13105badb0977a37c37aff5b4474d062ca722
+        outcome:
+          actionId: list-card-badge:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-74f248978f2d296c1962752f162311eac934453307c9663136f662c8eefc5592
+          inputHash: 0cbf0d6c37f7399eb7c9d6189cd13105badb0977a37c37aff5b4474d062ca722
+          outcomeId: ccd4bd0f-0665-4386-abf3-19a28b407267
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-29-list-card-badge
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7566ac6016409e74c1d718766f38bde39f8bb586bd1014a07d794ea00355ca4e
+            outcomeId: ccd4bd0f-0665-4386-abf3-19a28b407267
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: succeeded
+        stepId: tweak.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: list-card-badge:10
+        input:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.archive.confirm:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+            tweak.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-29-list-card-badge
+            tweak.archive.preflight:
+              baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: tweak/list-card-badge
+              verifiedBranch: tweak/list-card-badge
+            tweak.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+            tweak.build.execute:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+            tweak.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+            tweak.open.evidence:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+            tweak.verify.report.evidence:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+            tweak.verify.run:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        inputHash: e9204cf8e5afce0b588bad7e0ea3e3b4e23fafddd96fbd1d175d524714fd1bf4
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: list-card-badge
+        status: pending
+        stepId: tweak.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      list-card-badge:1:
+        results: {}
+        sequence: 1
+      list-card-badge:10:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+          tweak.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-29-list-card-badge
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: tweak/list-card-badge
+              verifiedBranch: tweak/list-card-badge
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        sequence: 10
+      list-card-badge:3:
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+        sequence: 3
+      list-card-badge:4:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+        sequence: 4
+      list-card-badge:6:
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        sequence: 6
+      list-card-badge:8:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        sequence: 8
+      list-card-badge:9:
+        results:
+          tweak.archive.confirm:
+            sequence: 7
+            value:
+              choice: pr
+              proposal:
+                input:
+                  change: list-card-badge
+                  changeDir: docs/openspec/changes/list-card-badge
+                  workspaceBaseline:
+                    ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+                outputs:
+                  tweak.archive.prepare:
+                    prBaseBranch: main
+                    remote: origin
+                    summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                      verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                      +62/-2), push branch tweak/list-card-badge to origin and
+                      create PR base main; stop after PR, merge by user
+                      manually"
+                    targetBranch: tweak/list-card-badge
+          tweak.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+              deliveryAction: pr
+              deliveryPaths: []
+              prBaseBranch: main
+              remote: origin
+              remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+              targetBranch: tweak/list-card-badge
+              verifiedBranch: tweak/list-card-badge
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        sequence: 9
+    waits:
+      - id: list-card-badge:7
+        stepId: tweak.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: list-card-badge
+            changeDir: docs/openspec/changes/list-card-badge
+            workspaceBaseline:
+              ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+          outputs:
+            tweak.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+        proposalHash: 235dc35b94ad2170c4e7d55ea38109c445480f731d61f95df66cbdad098fc374
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          tweak.archive.prepare:
+            sequence: 6
+            value:
+              prBaseBranch: main
+              remote: origin
+              summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                +62/-2), push branch tweak/list-card-badge to origin and create
+                PR base main; stop after PR, merge by user manually"
+              targetBranch: tweak/list-card-badge
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+              ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        decision:
+          id: classic-archive-235dc35b94ad2170c4e7d55ea38109c445480f731d61f95df66cbdad098fc374-pr
+          choice: pr
+          proposalHash: 235dc35b94ad2170c4e7d55ea38109c445480f731d61f95df66cbdad098fc374
+    evidenceWaits:
+      - id: list-card-badge:2
+        stepId: tweak.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+        receipt:
+          ref: docs/openspec/changes/list-card-badge
+          contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+          submissionId: 639f8570-8a86-4408-b29d-45fdf196e3a0
+      - id: list-card-badge:5
+        stepId: tweak.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          tweak.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: 展示斷言 TDD RED→GREEN
+                  note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                    5 passed in 1.89s（red-run.log）
+                  result: passed
+                - name: 全量 pytest
+                  note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                    evidence/badge_01..04b.png
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+                  result: not-run
+              event: build-complete
+          tweak.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/list-card-badge
+          tweak.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+              ref: docs/openspec/changes/list-card-badge
+          tweak.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: 全量 pytest 新鮮重跑
+                  note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+                  result: passed
+                - name: 展示斷言 TDD RED→GREEN
+                  note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+                  result: passed
+                - name: Browser 復驗
+                  note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+                  result: passed
+                - name: Delta spec 一致性
+                  note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+                  result: passed
+                - name: 獨立集成審查
+                  note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+          contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+          submissionId: 012c3523-0b45-4cd0-9221-98f3811002bc
+    ready: []
+    joins: {}
+    outputs:
+      tweak.archive.confirm:
+        sequence: 7
+        value:
+          choice: pr
+          proposal:
+            input:
+              change: list-card-badge
+              changeDir: docs/openspec/changes/list-card-badge
+              workspaceBaseline:
+                ref: 737e62cc-4c02-444b-999d-dc8b83bf1043
+            outputs:
+              tweak.archive.prepare:
+                prBaseBranch: main
+                remote: origin
+                summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+                  verify pass light, impl commit 67ee3cb Closes #3, 3 files
+                  +62/-2), push branch tweak/list-card-badge to origin and
+                  create PR base main; stop after PR, merge by user manually"
+                targetBranch: tweak/list-card-badge
+      tweak.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-29-list-card-badge
+      tweak.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: 67ee3cb49afbb6114dd1865fff628d36cb747d85
+          deliveryAction: pr
+          deliveryPaths: []
+          prBaseBranch: main
+          remote: origin
+          remoteIdentity: facc9dcc3c1fc37aebaabe9c109158fdb47fc90d418e346ba4a3d97d05fd4586
+          targetBranch: tweak/list-card-badge
+          verifiedBranch: tweak/list-card-badge
+      tweak.archive.prepare:
+        sequence: 6
+        value:
+          prBaseBranch: main
+          remote: origin
+          summary: "Issue#3 list card badge: archive change list-card-badge (3 tasks done,
+            verify pass light, impl commit 67ee3cb Closes #3, 3 files +62/-2),
+            push branch tweak/list-card-badge to origin and create PR base main;
+            stop after PR, merge by user manually"
+          targetBranch: tweak/list-card-badge
+      tweak.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: 展示斷言 TDD RED→GREEN
+              note: tests/test_list_cards.py 先對當前代碼運行：4 failed（徽章缺失，預期失敗）＋1 passed（零回歸基線）；實現後
+                5 passed in 1.89s（red-run.log）
+              result: passed
+            - name: 全量 pytest
+              note: .venv pytest -q：53 passed in 21.51s（48 既有＋5 新增），exit 0（green-suite.log）
+              result: passed
+            - name: Browser 復驗
+              note: 首頁 9 卡片徽章＋剩餘名額全覆蓋；搜索/篩選後徽章保留；詳情頁關聯卡片零回歸；0 JS error；截圖
+                evidence/badge_01..04b.png
+              result: passed
+            - name: 獨立集成審查
+              note: tweak 預設 reviewMode=off；改動僅展示層 3 文件（+62/-2），由 TDD 展示斷言＋全量回歸＋Browser 復驗覆蓋
+              result: not-run
+          event: build-complete
+      tweak.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/list-card-badge
+      tweak.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 6a0698d7627eba149514b37ad862a85dfcfbec9494ae6cebbb204aa413c16c6b
+          ref: docs/openspec/changes/list-card-badge
+      tweak.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: 8f894cbc9240cacd3a0fceb5c60209d8f81a797453141187d0b0b7e47c157482
+          ref: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+      tweak.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: 全量 pytest 新鮮重跑
+              note: Verify 阶段新鲜执行 .venv pytest -q：53 passed in 21.02s，exit 0（verify-suite.log）
+              result: passed
+            - name: 展示斷言 TDD RED→GREEN
+              note: 4 failed（徽章缺失）→5 passed in 1.89s；失败原因均为功能缺失而非测试错误（red-run.log）
+              result: passed
+            - name: Browser 復驗
+              note: 9 卡片徽章＋剩餘名額；搜索/篩選保留；詳情頁關聯卡片零回歸；0 JS error（evidence/badge_01..04b.png）
+              result: passed
+            - name: Delta spec 一致性
+              note: 1 Requirement 4 Scenario 全部有实现与测试证据；仅展示层派生，业务规则未变；git diff 恰 3 文件无漂移
+              result: passed
+            - name: 獨立集成審查
+              note: tweak 预设 reviewMode=off：展示层 3 文件小改动，由 TDD＋全量回归＋Browser 复验覆盖
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-29-list-card-badge-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: 48fb2dc0d7f4d4e0ac050d984f4e6df72e844d8c522763cc4765bb5b0ea6ca0f
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5
