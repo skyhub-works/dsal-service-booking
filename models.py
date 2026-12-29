@@ -64,8 +64,14 @@ def init_db():
             "contact TEXT, capacity INTEGER, registered INTEGER, fee TEXT, deadline TEXT, "
             "tags TEXT, agenda TEXT, longdesc TEXT)"
         )
+        # 幂等演进：旧库补 created_at 栏并回填既有行
+        cols = [r[1] for r in c.execute("PRAGMA table_info(activities)")]
+        if "created_at" not in cols:
+            c.execute("ALTER TABLE activities ADD COLUMN created_at TEXT")
+        c.execute("UPDATE activities SET created_at=datetime('now') WHERE created_at IS NULL")
         if c.execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 0:
             c.executemany(f"INSERT INTO activities ({COLS}) VALUES ({','.join('?'*17)})", SEED)
+            c.execute("UPDATE activities SET created_at=datetime('now') WHERE created_at IS NULL")
 
 
 def query_activities(q=None, school=None, category=None):
