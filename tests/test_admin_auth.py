@@ -7,6 +7,14 @@ def test_admin_requires_login(client):
     assert "/admin/login" in resp.headers["Location"]
 
 
+def test_unauthenticated_post_management_redirects(client):
+    before = len(models.list_activities_admin())
+    resp = client.post("/admin/services/new", data={"title": "x"})
+    assert resp.status_code == 302
+    assert "/admin/login" in resp.headers["Location"]
+    assert len(models.list_activities_admin()) == before
+
+
 def test_login_success_redirects_to_admin(client, login):
     resp = login(client, "superadmin")
     assert resp.status_code == 302

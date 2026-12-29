@@ -53,7 +53,7 @@ evidence/         # 基线截图（reskin_home / reskin_detail）
 ```
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q     # 44 passed（前台 4＋後台 40）
+python -m pytest -q     # 46 passed（前台 4＋後台 42）
 python app.py           # http://127.0.0.1:5001（後台 /admin）
 ```
 

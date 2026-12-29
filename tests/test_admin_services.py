@@ -85,6 +85,13 @@ def test_normal_edit_other_school_forbidden(client, login):
     assert models.get_activity_admin(aid)[2] == "AI 與公共服務應用講座"
 
 
+def test_normal_get_edit_other_school_forbidden(client, login):
+    login(client, "admin_community")
+    aid = models._conn().execute(
+        "SELECT id FROM activities WHERE title='AI 與公共服務應用講座'").fetchone()[0]
+    assert client.get(f"/admin/services/{aid}/edit").status_code == 403
+
+
 def _new_service_id(client):
     client.post("/admin/services/new", data=_form())
     return next(r[0] for r in models.list_activities_admin() if r[1] == "新服務")
