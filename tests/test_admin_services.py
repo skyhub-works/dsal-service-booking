@@ -83,3 +83,63 @@ def test_normal_edit_other_school_forbidden(client, login):
     resp = client.post(f"/admin/services/{aid}/edit", data=_form(title="篡改"))
     assert resp.status_code == 403
     assert models.get_activity_admin(aid)[2] == "AI 與公共服務應用講座"
+
+
+def _new_service_id(client):
+    client.post("/admin/services/new", data=_form())
+    return next(r[0] for r in models.list_activities_admin() if r[1] == "新服務")
+
+
+def test_publish_unpublish_lifecycle(client, login):
+    login(client, "superadmin")
+    aid = _new_service_id(client)
+    assert client.post(f"/admin/services/{aid}/publish").status_code == 302
+    assert models.get_activity_admin(aid)[7] == "published"
+    assert "新服務" in client.get("/").get_data(as_text=True)
+    assert client.get(f"/activity/{aid}").status_code == 200
+    assert client.post(f"/admin/services/{aid}/unpublish").status_code == 302
+    assert models.get_activity_admin(aid)[7] == "draft"
+    assert client.get(f"/activity/{aid}").status_code == 404
+
+
+def test_set_status_ended_hides_frontend(client, login):
+    login(client, "superadmin")
+    aid = models._conn().execute(
+        "SELECT id FROM activities WHERE title='AI 與公共服務應用講座'").fetchone()[0]
+    assert client.get(f"/activity/{aid}").status_code == 200
+    resp = client.post(f"/admin/services/{aid}/status", data={"status": "ended"})
+    assert resp.status_code == 302
+    assert models.get_activity_admin(aid)[7] == "ended"
+    assert client.get(f"/activity/{aid}").status_code == 404
+
+
+def test_invalid_status_rejected(client, login):
+    login(client, "superadmin")
+    aid = _new_service_id(client)
+    resp = client.post(f"/admin/services/{aid}/status", data={"status": "bogus"},
+                       follow_redirects=True)
+    assert "非法狀態" in resp.get_data(as_text=True)
+    assert models.get_activity_admin(aid)[7] == "draft"
+
+
+def test_draft_unpublish_rejected(client, login):
+    login(client, "superadmin")
+    aid = _new_service_id(client)
+    resp = client.post(f"/admin/services/{aid}/unpublish", follow_redirects=True)
+    assert "僅已發布狀態可取消發布" in resp.get_data(as_text=True)
+    assert models.get_activity_admin(aid)[7] == "draft"
+
+
+def test_normal_delete_other_school_forbidden(client, login):
+    login(client, "admin_community")
+    aid = models._conn().execute(
+        "SELECT id FROM activities WHERE title='AI 與公共服務應用講座'").fetchone()[0]
+    assert client.post(f"/admin/services/{aid}/delete").status_code == 403
+    assert models.get_activity_admin(aid) is not None
+
+
+def test_super_delete_removes_row(client, login):
+    login(client, "superadmin")
+    aid = _new_service_id(client)
+    assert client.post(f"/admin/services/{aid}/delete").status_code == 302
+    assert models.get_activity_admin(aid) is None

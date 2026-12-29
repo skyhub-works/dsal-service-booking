@@ -30,13 +30,23 @@ def _render_form(data, action, is_super):
                            is_super=is_super)
 
 
+def _form_data():
+    data = {k: request.form.get(k, "").strip() for k in FORM_FIELDS}
+    # capacity 归一化为整数，避免空值以 TEXT 入库导致前台进度计算崩溃
+    try:
+        data["capacity"] = max(0, int(data["capacity"] or 0))
+    except ValueError:
+        data["capacity"] = 0
+    return data
+
+
 @bp.route("/services/new", methods=["GET", "POST"])
 @login_required
 def service_new():
     admin_row = current_admin()
     is_super = admin_row[3] == "super"
     if request.method == "POST":
-        data = {k: request.form.get(k, "").strip() for k in FORM_FIELDS}
+        data = _form_data()
         # normal 伪造他機構提交 → 403
         if not is_super and data["school"] != admin_row[4]:
             abort(403)
@@ -64,7 +74,7 @@ def service_edit(aid):
     if not is_super and row[1] != admin_row[4]:
         abort(403)
     if request.method == "POST":
-        data = {k: request.form.get(k, "").strip() for k in FORM_FIELDS}
+        data = _form_data()
         if not is_super and data["school"] != admin_row[4]:
             abort(403)
         if not all(data[k] for k in REQUIRED_FIELDS):
@@ -76,3 +86,55 @@ def service_edit(aid):
         data = dict(zip(models.COLS.split(","), row[1:18]))
         data = {k: ("" if data.get(k) is None else data.get(k)) for k in FORM_FIELDS}
     return _render_form(data, url_for("admin.service_edit", aid=aid), is_super)
+
+
+def _get_owned_activity(aid):
+    """取目标行并做归属检查：normal 越权 403，不存在 404。"""
+    admin_row = current_admin()
+    row = models.get_activity_admin(aid)
+    if row is None:
+        abort(404)
+    if admin_row[3] != "super" and row[1] != admin_row[4]:
+        abort(403)
+    return row
+
+
+@bp.route("/services/<int:aid>/publish", methods=["POST"])
+@login_required
+def service_publish(aid):
+    row = _get_owned_activity(aid)
+    if row[7] != "draft":
+        flash("僅草稿狀態可發布")
+    else:
+        models.set_activity_status(aid, "published")
+    return redirect(url_for("admin.services"))
+
+
+@bp.route("/services/<int:aid>/unpublish", methods=["POST"])
+@login_required
+def service_unpublish(aid):
+    row = _get_owned_activity(aid)
+    if row[7] != "published":
+        flash("僅已發布狀態可取消發布")
+    else:
+        models.set_activity_status(aid, "draft")
+    return redirect(url_for("admin.services"))
+
+
+@bp.route("/services/<int:aid>/status", methods=["POST"])
+@login_required
+def service_status(aid):
+    _get_owned_activity(aid)
+    try:
+        models.set_activity_status(aid, request.form.get("status", ""))
+    except ValueError as e:
+        flash(str(e))
+    return redirect(url_for("admin.services"))
+
+
+@bp.route("/services/<int:aid>/delete", methods=["POST"])
+@login_required
+def service_delete(aid):
+    _get_owned_activity(aid)
+    models.delete_activity(aid)
+    return redirect(url_for("admin.services"))
