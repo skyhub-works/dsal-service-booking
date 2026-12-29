@@ -1,6 +1,17 @@
 import models
 
 
+def _form(**over):
+    data = {"title": "新服務", "school": "社區服務中心", "date": "2026-04-01",
+            "category": "社區活動", "location": "活動室A"}
+    data.update(over)
+    return data
+
+
+def _count_activities():
+    return models._conn().execute("SELECT COUNT(*) FROM activities").fetchone()[0]
+
+
 def test_services_requires_login(client):
     assert client.get("/admin/").status_code == 302
 
@@ -26,3 +37,49 @@ def test_normal_sees_only_own_school(client, login):
     for title in own:
         assert title in html
     assert "AI 與公共服務應用講座" not in html
+
+
+def test_super_create_service_draft_hidden_from_frontend(client, login):
+    login(client, "superadmin")
+    resp = client.post("/admin/services/new", data=_form())
+    assert resp.status_code == 302
+    rows = models.list_activities_admin()
+    new = next(r for r in rows if r[1] == "新服務")
+    assert new[4] == "draft"
+    assert "新服務" not in client.get("/").get_data(as_text=True)
+    assert client.get(f"/activity/{new[0]}").status_code == 404
+
+
+def test_create_missing_title_rejected(client, login):
+    login(client, "superadmin")
+    before = _count_activities()
+    resp = client.post("/admin/services/new", data=_form(title=""))
+    assert resp.status_code == 200
+    assert "請填寫所有必填欄位" in resp.get_data(as_text=True)
+    assert _count_activities() == before
+
+
+def test_normal_create_other_school_forbidden(client, login):
+    login(client, "admin_community")
+    before = _count_activities()
+    resp = client.post("/admin/services/new", data=_form(school="職業培訓中心"))
+    assert resp.status_code == 403
+    assert _count_activities() == before
+
+
+def test_normal_edit_own_school_ok(client, login):
+    login(client, "admin_community")
+    aid = models._conn().execute(
+        "SELECT id FROM activities WHERE title='社區文藝匯演'").fetchone()[0]
+    resp = client.post(f"/admin/services/{aid}/edit", data=_form(title="社區文藝匯演（改）"))
+    assert resp.status_code == 302
+    assert models.get_activity_admin(aid)[2] == "社區文藝匯演（改）"
+
+
+def test_normal_edit_other_school_forbidden(client, login):
+    login(client, "admin_community")
+    aid = models._conn().execute(
+        "SELECT id FROM activities WHERE title='AI 與公共服務應用講座'").fetchone()[0]
+    resp = client.post(f"/admin/services/{aid}/edit", data=_form(title="篡改"))
+    assert resp.status_code == 403
+    assert models.get_activity_admin(aid)[2] == "AI 與公共服務應用講座"

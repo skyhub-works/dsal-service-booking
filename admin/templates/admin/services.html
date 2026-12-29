@@ -3,7 +3,7 @@
 {% block content %}
 <div class="flex items-center justify-between mb-4">
   <h1 class="text-xl font-bold">服務管理</h1>
-  {# Task 3.2：新建服務入口 #}
+  <a href="{{ url_for('admin.service_new') }}" class="bg-slate-900 text-white rounded px-4 py-2 text-sm">新建服務</a>
 </div>
 <div class="bg-white rounded-lg shadow overflow-x-auto">
   <table class="w-full text-sm">
@@ -34,7 +34,8 @@
         </td>
         <td class="px-4 py-3 text-slate-500">{{ r[5] }}</td>
         <td class="px-4 py-3">
-          {# Task 3.2/3.3：编辑/发布/状态/删除操作 #}
+          <a href="{{ url_for('admin.service_edit', aid=r[0]) }}" class="text-indigo-600 hover:underline">編輯</a>
+          {# Task 3.3：发布/状态/删除操作 #}
         </td>
       </tr>
       {% else %}
