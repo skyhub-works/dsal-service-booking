@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block title %}管理員登錄{% endblock %}
+{% block content %}
+<div class="max-w-sm mx-auto mt-10 bg-white rounded-lg shadow p-6">
+  <h1 class="text-xl font-bold mb-4">管理員登錄</h1>
+  <form method="post" class="space-y-4">
+    <div>
+      <label class="block text-sm mb-1" for="username">用戶名</label>
+      <input id="username" name="username" required class="w-full border rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1" for="password">密碼</label>
+      <input id="password" name="password" type="password" required class="w-full border rounded px-3 py-2">
+    </div>
+    <button class="w-full bg-slate-900 text-white rounded py-2">登錄</button>
+  </form>
+</div>
+{% endblock %}
