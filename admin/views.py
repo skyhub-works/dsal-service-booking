@@ -2,7 +2,7 @@ from flask import abort, flash, redirect, render_template, request, url_for
 
 import models
 from admin import bp
-from admin.auth import current_admin, login_required
+from admin.auth import current_admin, login_required, super_required
 
 # 状态中文映射（列表展示用）
 STATUS_LABELS = {"draft": "草稿", "published": "已發布", "ended": "已結束", "cancelled": "已取消"}
@@ -138,3 +138,45 @@ def service_delete(aid):
     _get_owned_activity(aid)
     models.delete_activity(aid)
     return redirect(url_for("admin.services"))
+
+
+@bp.route("/accounts")
+@super_required
+def accounts():
+    return render_template("admin/accounts.html", admins=models.list_admins())
+
+
+@bp.route("/accounts/new", methods=["GET", "POST"])
+@super_required
+def account_new():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        school = request.form.get("school", "")
+        if not username or not password or school not in models.SCHOOLS:
+            flash("請填寫用戶名、密碼並選擇機構")
+        else:
+            try:
+                # 新建角色固定 normal；super 僅種子賬號
+                models.create_admin(username, password, "normal", school)
+                return redirect(url_for("admin.accounts"))
+            except ValueError as e:
+                flash(str(e))
+    return render_template("admin/account_form.html", schools=models.SCHOOLS,
+                           account=None, action=url_for("admin.account_new"))
+
+
+@bp.route("/accounts/<int:aid>/edit", methods=["GET", "POST"])
+@super_required
+def account_edit(aid):
+    account = models.get_admin(aid)
+    if account is None:
+        abort(404)
+    if request.method == "POST":
+        # super 賬號不绑機構；school 未提交時 update_admin 不更新該欄
+        school = request.form.get("school") or None
+        is_active = 1 if request.form.get("is_active") == "1" else 0
+        models.update_admin(aid, school=school, is_active=is_active)
+        return redirect(url_for("admin.accounts"))
+    return render_template("admin/account_form.html", schools=models.SCHOOLS,
+                           account=account, action=url_for("admin.account_edit", aid=aid))
